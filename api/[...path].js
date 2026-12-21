@@ -366,7 +366,7 @@ async function handle(ctx) {
 
     if (method === 'POST' && path === 'auth/login') return await authLogin(ctx, sql, await readJson(request), ip);
 
-    const uid = await readSession    const uid = await readSession(env, request);
+    const uid = await readSession(env, request);
     if (!uid) return fail(401, 'auth', 'Silakan masuk.');
     const me = await loadMe(sql, uid);
     if (!me) return fail(401, 'auth', 'Silakan masuk.', { 'Set-Cookie': cookie('', 0) });
