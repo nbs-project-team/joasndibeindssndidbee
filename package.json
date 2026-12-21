@@ -1,0 +1,9 @@
+{
+  "name": "nexera-ai",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "@vercel/functions": "^2.0.0"
+  }
+}
