@@ -80,7 +80,7 @@ const log = (sql, uid, action, detail, ip) =>
 const bg = (ctx, q) => ctx.waitUntil(Promise.resolve(q).catch((e) => console.error(e)));
 
 async function loadMe(sql, uid) {
-  const r = await sql`SELECT u.id, u.email, u.phone, u.role, u.banned, u.ban_reason, u.token_limit,
+  const r = await sql`SELECT u.id, u.email, u.phone, u.role, u.banned, u.ban_reason, u.token_limit, u.device_id,
       COALESCE((SELECT tokens FROM usage_daily WHERE user_id = u.id AND day = (now() AT TIME ZONE 'Asia/Jakarta')::date), 0) AS used,
       (SELECT value FROM settings WHERE key = 'default_daily_tokens') AS def
     FROM users u WHERE u.id = ${uid}`;
@@ -88,11 +88,13 @@ async function loadMe(sql, uid) {
   const u = r[0];
   const custom = u.token_limit == null ? null : Number(u.token_limit);
   return {
-    id: Number(u.id), email: u.email, phone: u.phone, role: u.role, banned: u.banned, ban_reason: u.ban_reason,
+    id: Number(u.id), email: u.email, phone: u.phone, device_id: u.device_id, role: u.role, banned: u.banned, ban_reason: u.ban_reason,
     used: Number(u.used), custom,
     limit: custom != null ? custom : u.role === 'owner' ? null : Number(u.def || 100000),
   };
 }
+const DEVICE_RE = /^[A-Za-z0-9-]{16,64}$/;
+const deviceOf = (request) => { const d = request.headers.get('x-device') || ''; return DEVICE_RE.test(d) ? d : null; };
 const pub = (m) => ({ id: m.id, email: m.email, role: m.role, used: m.used, limit: m.limit });
 
 /* ---------- login: email saja; akun owner wajib kata sandi (env OWNER_PASSWORD) ---------- */
@@ -100,7 +102,10 @@ async function authLogin(ctx, sql, body, ip) {
   const { env } = ctx;
   const email = clean(body.email).trim().toLowerCase();
   if (!EMAIL_RE.test(email) || email.length > 254) return fail(400, 'email', 'Alamat email tidak valid.');
-  let u = (await sql`SELECT id, role, banned FROM users WHERE email = ${email}`)[0];
+  let u = (await sql`SELECT id, role, banned, device_id FROM users WHERE email = ${email}`)[0];
+  const dev = deviceOf(ctx.request);
+  const DEV_BOUND = 'Akun ini sudah terikat ke handphone lain. Hubungi admin untuk reset perangkat.';
+  const DEV_TAKEN = 'Handphone ini sudah dipakai akun lain.';
   if (u && u.banned) return fail(403, 'banned', 'Akun ini diblokir.');
   if (u && u.role === 'owner') {
     if (!env.OWNER_PASSWORD) return fail(500, 'config', 'Server belum dikonfigurasi (OWNER_PASSWORD).');
@@ -112,11 +117,28 @@ async function authLogin(ctx, sql, body, ip) {
       await log(sql, Number(u.id), 'owner_fail', null, ip);
       return fail(401, 'password', 'Kata sandi salah.');
     }
+  } else {
+    if (!dev) return fail(400, 'device', 'Perangkat tidak dikenali. Muat ulang halaman lalu coba lagi.');
+    if (u && u.device_id && u.device_id !== dev) return fail(403, 'device', DEV_BOUND);
+    const other = await sql`SELECT id FROM users WHERE device_id = ${dev} AND id <> ${u ? u.id : 0} LIMIT 1`;
+    if (other.length) return fail(403, 'device', DEV_TAKEN);
+  }
+  if (u && u.role === 'owner') {
+    /* owner dikecualikan dari aturan 1 akun 1 handphone */
   } else if (!u) {
     const n = await sql`SELECT COUNT(*)::int AS n FROM activity WHERE action = 'signup' AND ip = ${ip} AND created_at > now() - interval '24 hours'`;
     if (n[0].n >= 5) return fail(429, 'rate', 'Terlalu banyak akun baru dari jaringan ini. Coba lagi besok.');
-    u = (await sql`INSERT INTO users (email) VALUES (${email}) RETURNING id, role, banned`)[0];
+    try {
+      u = (await sql`INSERT INTO users (email, device_id) VALUES (${email}, ${dev}) RETURNING id, role, banned`)[0];
+    } catch (e) {
+      if (e && e.code === '23505') return fail(403, 'device', DEV_TAKEN);
+      throw e;
+    }
     await log(sql, Number(u.id), 'signup', email, ip);
+  }
+  if (u.role !== 'owner' && !u.device_id && dev) {
+    try { await sql`UPDATE users SET device_id = ${dev} WHERE id = ${u.id} AND device_id IS NULL`; }
+    catch (e) { if (e && e.code === '23505') return fail(403, 'device', DEV_TAKEN); throw e; }
   }
   await sql`UPDATE users SET last_login_at = now(), last_active_at = now() WHERE id = ${u.id}`;
   await log(sql, Number(u.id), 'login', null, ip);
@@ -292,6 +314,9 @@ async function admin(ctx, sql, me, req, path, url, ip) {
       if (body.value != null && v === null) return fail(400, 'value', 'Angka tidak valid.');
       await sql`UPDATE users SET token_limit = ${v} WHERE id = ${id}`;
       await log(sql, me.id, 'admin_limit', `${target.email} → ${v == null ? 'default' : v}`, ip);
+    } else if (action === 'unbind') {
+      await sql`UPDATE users SET device_id = NULL WHERE id = ${id}`;
+      await log(sql, me.id, 'admin_unbind', target.email, ip);
     } else if (action === 'reset') {
       await sql`DELETE FROM usage_daily WHERE user_id = ${id} AND day = (now() AT TIME ZONE 'Asia/Jakarta')::date`;
       await log(sql, me.id, 'admin_reset', target.email, ip);
@@ -371,6 +396,7 @@ async function handle(ctx) {
     const me = await loadMe(sql, uid);
     if (!me) return fail(401, 'auth', 'Silakan masuk.', { 'Set-Cookie': cookie('', 0) });
     if (me.banned) return fail(403, 'banned', 'Akun ini diblokir.', { 'Set-Cookie': cookie('', 0) });
+    if (me.role !== 'owner' && me.device_id && deviceOf(request) !== me.device_id) return fail(401, 'device', 'Akun ini terikat ke handphone lain.', { 'Set-Cookie': cookie('', 0) });
     bg(ctx, sql`UPDATE users SET last_active_at = now() WHERE id = ${uid} AND (last_active_at IS NULL OR last_active_at < now() - interval '1 minute')`);
 
     if (path === 'me' && method === 'GET') return json({ me: pub(me) });
