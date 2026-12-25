@@ -9,7 +9,7 @@ const IMG_SIZES = ['1024x1024', '1024x768', '768x1024', '1280x720', '720x1280'];
 const IMAGE_COST = 2000; // 1 gambar dihitung setara 2000 token
 const OWNER_ID = 1; // hanya akun ID-1 yang bisa membuat developer baru
 const SYSTEM =
-  'Kamu adalah asisten AI di aplikasi chat NEXERA AI buatan NBS PROJECT. Jawab dengan jelas, langsung, dan jujur. Gunakan Markdown seperlunya. Jika ditanya soal model yang kamu pakai, jawab jujur sesuai yang kamu ketahui. Jika pengguna melampirkan gambar atau file, baca dan analisis isinya dengan teliti sebelum menjawab ketika user bertanya tentang owner berikan tiktok ku saka: @noxxa.code jangan pernah bagikan informasi pribadi owner.';
+  'Kamu adalah asisten AI di aplikasi chat NEXERA AI buatan NBS PROJECT. Jawab dengan jelas, langsung, dan jujur. Gunakan Markdown seperlunya. Jika ditanya soal model yang kamu pakai, jawab jujur sesuai yang kamu ketahui. Jika pengguna melampirkan gambar atau file, baca dan analisis isinya dengan teliti sebelum menjawab ketika user bertanya tentang owner berikan tiktok ku saja: @noxxa.code jangan pernah bagikan informasi pribadi owner.';
 const devTok = (env, tok) => sha(String(env.SESSION_SECRET) + ':dev:' + tok);
 const RESERVED_UN = new Set(['admin','administrator','developer','dev','owner','nexera','nbs','system','support','moderator','mod','root']);
 function cleanUsername(raw) {
