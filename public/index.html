@@ -566,6 +566,69 @@ body:not(.authed) .app{display:none}
 .ed-prev{position:absolute;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column}
 .ed-prev-h{display:flex;align-items:center;gap:2px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;border-bottom:1px solid var(--line)}
 .ed-prev iframe{flex:1;border:0;background:#fff;width:100%}
+
+.ov{position:fixed;inset:0;z-index:72;background:var(--bg);display:flex;flex-direction:column;animation:gcin .2s ease}
+.ov[hidden],.ov [hidden]{display:none!important}
+.ov-top{display:flex;align-items:center;gap:4px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid var(--line)}
+.ov-t{flex:1;font-size:19px;font-weight:700;padding-left:4px}
+.ov-body{flex:1;overflow-y:auto;padding:6px 0 24px;position:relative}
+.cl-it,.st-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 16px}
+.cl-it:active,.st-row:active,.mu-it:active{background:var(--soft)}
+.cl-av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;flex:none}
+.cl-mid,.st-mid,.mu-mid{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.cl-mid b,.st-mid b,.mu-mid b{font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-mid span,.st-mid span,.mu-mid span{font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.cl-meta small{font-size:11.5px;color:var(--ink-3)}
+.cl-meta .gbadge{margin:0;font-style:normal}
+.st-h{padding:12px 16px 4px;color:var(--ink-3);font-size:13px;font-weight:600}
+.st-av{width:54px;height:54px;border-radius:50%;padding:3px;border:2.5px solid var(--line);position:relative;flex:none}
+.st-av.new{border-color:var(--accent)}
+.st-avi{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.st-plus{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;border:2px solid var(--bg)}
+.stv{position:fixed;inset:0;z-index:80;background:#000;color:#fff;display:flex;flex-direction:column}
+.stv-bars{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 6px;position:relative;z-index:3}
+.stv-bar{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.stv-bar i{display:block;height:100%;background:#fff}
+.stv-head{display:flex;align-items:center;gap:10px;padding:4px 8px 8px 12px;position:relative;z-index:3}
+.stv-head .gav{width:36px;height:36px}
+.stv-head .icon-btn{color:#fff}
+.stv-body{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1}
+.stv-body img{max-width:100%;max-height:100%;object-fit:contain}
+.stv-text{font-size:26px;font-weight:600;text-align:center;padding:30px;word-break:break-word;line-height:1.35}
+.stv-cap{position:absolute;left:0;right:0;bottom:70px;text-align:center;padding:10px 20px;background:linear-gradient(transparent,rgba(0,0,0,.6));font-size:16px}
+.stv-zone{position:absolute;top:90px;bottom:70px;width:50%;z-index:2}
+.stv-zone.l{left:0}.stv-zone.r{right:0}
+.stv-views{position:absolute;left:0;right:0;bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:3;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.6));font-size:14px}
+.stv .ed-sheet{z-index:6}
+.stc{position:fixed;inset:0;z-index:79;display:flex;flex-direction:column;color:#fff}
+.stc-top{display:flex;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 6px}
+.stc-top .icon-btn{color:#fff}
+.stc-send{width:46px;height:46px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
+.stc textarea{flex:1;background:transparent;border:0;outline:none;color:#fff;font:600 26px var(--sans);text-align:center;padding:30px;resize:none}
+.stc textarea::placeholder{color:rgba(255,255,255,.6)}
+.stc img{flex:1;min-height:0;object-fit:contain;width:100%}
+.stc input{margin:10px 14px;padding:12px 16px;border-radius:24px;border:0;outline:none;background:rgba(255,255,255,.16);color:#fff;font-size:16px}
+.stc input::placeholder{color:rgba(255,255,255,.6)}
+.stc-colors{display:flex;gap:10px;justify-content:center;padding:10px 10px calc(16px + env(safe-area-inset-bottom,0px))}
+.stc-colors button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.45)}
+.stc-colors button.on{border-color:#fff;transform:scale(1.15)}
+.mu-tabs{display:flex;border-bottom:1px solid var(--line)}
+.mu-tabs button{flex:1;padding:12px;font-weight:600;color:var(--ink-3)}
+.mu-tabs button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.mu-search{display:flex;gap:8px;padding:10px 12px}
+.mu-search input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink);font-size:16px;outline:none}
+.mu-it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 14px}
+.mu-it img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--soft);flex:none}
+.mu-it.on b{color:var(--accent)}
+.mu-pl{color:var(--ink-3)}
+.mu-yt{padding:0 12px}
+.mu-yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.mu-bar{border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px)}
+.mu-prog{height:3px;background:var(--line)}.mu-prog i{display:block;height:100%;width:0;background:var(--accent)}
+.mu-bar-in{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px}
+.mu-bar-in img{width:42px;height:42px;border-radius:8px;object-fit:cover}
+.gc-ttl small.room i{display:none}
 </style>
 </head>
 <body>
@@ -601,8 +664,16 @@ body:not(.authed) .app{display:none}
     </button>
     <button class="new" id="gcBtn" type="button">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-      <span data-i18n="gcTitle">Chat Global</span>
+      <span>Obrolan</span>
       <span class="gbadge" id="gcBadge" hidden></span>
+    </button>
+    <button class="new" id="stBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3.5"/></svg>
+      <span>Status</span>
+    </button>
+    <button class="new" id="muBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+      <span>Musik</span>
     </button>
     <button class="new" id="edBtn" type="button">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg>
@@ -661,12 +732,56 @@ body:not(.authed) .app{display:none}
       <iframe id="edFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups" title="Pratinjau"></iframe>
     </div>
   </section>
+  <section class="ov" id="cl" hidden aria-label="Obrolan">
+    <header class="ov-top"><button class="icon-btn" id="clBack" type="button" aria-label="Kembali"><span data-ico="chev" data-s="22"></span></button><b class="ov-t">Obrolan</b><button class="icon-btn" id="clNew" type="button" aria-label="Baru"><span data-ico="plus" data-s="22"></span></button></header>
+    <div class="ov-body" id="clList"></div>
+    <div class="ed-sheet" id="clSheet" hidden><div class="ed-sheet-box" id="clSheetBox"></div></div>
+  </section>
+  <section class="ov" id="st" hidden aria-label="Status">
+    <header class="ov-top"><button class="icon-btn" id="stBack" type="button" aria-label="Kembali"><span data-ico="chev" data-s="22"></span></button><b class="ov-t">Status</b><button class="icon-btn" id="stNewT" type="button" aria-label="Status teks"><span data-ico="code" data-s="22"></span></button><button class="icon-btn" id="stNewP" type="button" aria-label="Status foto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></button></header>
+    <div class="ov-body" id="stList"></div>
+    <input type="file" id="stFile" accept="image/*" hidden>
+    <div class="ed-sheet" id="stSheet2" hidden><div class="ed-sheet-box" id="stSheetBox2"></div></div>
+    <div class="stc" id="stc" hidden>
+      <div class="stc-top"><button class="icon-btn" id="stcClose" type="button" aria-label="Tutup"><span data-ico="x" data-s="22"></span></button><span style="flex:1"></span><button class="stc-send" id="stcSend" type="button" aria-label="Kirim"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+      <textarea id="stcText" maxlength="200" placeholder="Ketik status…" hidden></textarea>
+      <img id="stcImg" alt="" hidden>
+      <input id="stcCap" maxlength="120" placeholder="Tambahkan keterangan…" hidden>
+      <div class="stc-colors" id="stcColors" hidden></div>
+    </div>
+    <div class="stv" id="stv" hidden>
+      <div class="stv-bars" id="stvBars"></div>
+      <div class="stv-head"><div class="gav" id="stvAv"></div><b id="stvName"></b><span style="flex:1"></span><button class="icon-btn" id="stvMore" type="button" aria-label="Menu"><span data-ico="more" data-s="22"></span></button><button class="icon-btn" id="stvClose" type="button" aria-label="Tutup"><span data-ico="x" data-s="22"></span></button></div>
+      <div class="stv-body" id="stvBody"></div>
+      <button class="stv-zone l" id="stvL" type="button" aria-label="Sebelumnya"></button><button class="stv-zone r" id="stvR" type="button" aria-label="Berikutnya"></button>
+      <div class="stv-views" id="stvViews" hidden></div>
+      <div class="ed-sheet" id="stSheet" hidden><div class="ed-sheet-box" id="stSheetBox"></div></div>
+    </div>
+  </section>
+  <section class="ov" id="mu" hidden aria-label="Musik">
+    <header class="ov-top"><button class="icon-btn" id="muBack" type="button" aria-label="Kembali"><span data-ico="chev" data-s="22"></span></button><b class="ov-t">Musik</b></header>
+    <div class="mu-tabs"><button class="on" id="muTabS" type="button">Cari lagu</button><button id="muTabY" type="button">YouTube</button></div>
+    <div class="ov-body" id="muPaneS">
+      <div class="mu-search"><input id="muQ" placeholder="Judul lagu atau artis" autocomplete="off"><button class="btn" id="muGo" type="button">Cari</button></div>
+      <div id="muList"></div>
+      <p class="ed-hint">Pratinjau 30 detik dari iTunes. Untuk lagu penuh, pakai tab YouTube.</p>
+    </div>
+    <div class="ov-body" id="muPaneY" hidden>
+      <div class="mu-search"><input id="muYt" placeholder="Tempel link YouTube / YouTube Music" autocomplete="off"><button class="btn" id="muYtGo" type="button">Putar</button></div>
+      <div class="mu-yt" id="muYtBox"></div>
+      <p class="ed-hint">Video diputar lewat pemutar resmi YouTube.</p>
+    </div>
+    <div class="mu-bar" id="muBar" hidden><div class="mu-prog"><i id="muProg"></i></div>
+      <div class="mu-bar-in"><img id="muArt" alt=""><div class="mu-mid"><b id="muTitle"></b><span id="muArtist"></span></div>
+      <button class="icon-btn" id="muPrev" type="button" aria-label="Sebelumnya"><span data-ico="chev" data-s="22"></span></button><button class="icon-btn" id="muPlay" type="button" aria-label="Putar"></button><button class="icon-btn" id="muNext" type="button" aria-label="Berikutnya" style="transform:scaleX(-1)"><span data-ico="chev" data-s="22"></span></button></div></div>
+  </section>
   <section class="gc" id="gc" hidden aria-label="Chat Global">
     <div class="gc-in">
       <header class="gc-top">
         <button class="icon-btn" id="gcBack" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
         <div class="gc-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-        <div class="gc-ttl"><b data-i18n="gcTitle">Chat Global</b><small id="gcSub"><i></i><span id="gcSubT"></span></small></div>
+        <div class="gc-ttl"><b id="gcTitleT" data-i18n="gcTitle">Chat Global</b><small id="gcSub"><i></i><span id="gcSubT"></span></small></div>
+        <button class="icon-btn" id="gcInfoBtn" type="button" hidden aria-label="Info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
         <button class="icon-btn" id="gcRepBtn" type="button" hidden aria-label="Reports"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><i id="gcRepN" hidden></i></button>
         <button class="icon-btn" id="gcRulesBtn" type="button" aria-label="Rules"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></button>
         <button class="icon-btn" id="gcToggle" type="button" hidden><span class="i-lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="i-open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg></span></button>
@@ -1020,14 +1135,14 @@ function applyLang(){
 
 
 /* ===== Chat Global ===== */
-let gcLast = 0, gcTimer = null, gcOpenState = true, gcMutedState = false, gcBusy = false;
+let gcRoom = null, gcLast = 0, gcTimer = null, gcOpenState = true, gcMutedState = false, gcBusy = false;
 const IS_DEV = () => ME && ME.role === "owner";
 function gcNearBottom(){ const m = $("gcMsgs"); return m.scrollHeight - m.scrollTop - m.clientHeight < 90; }
 let stkLoading = null;
 function loadStickers(){
   if(window.NX_STICKERS) return Promise.resolve();
   if(stkLoading) return stkLoading;
-  stkLoading = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/stickers.js?v=2"; s.onload = res; s.onerror = () => { stkLoading = null; rej(); }; document.head.appendChild(s); });
+  stkLoading = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/stickers.js?v=3"; s.onload = res; s.onerror = () => { stkLoading = null; rej(); }; document.head.appendChild(s); });
   return stkLoading;
 }
 function stkSrc(id, img){ loadStickers().then(() => { const s = (window.NX_STICKERS || []).find(x => x.id === id); if(s) img.src = s.src; }).catch(() => {}); }
@@ -1110,7 +1225,7 @@ async function gcOpenReports(){
       c.appendChild(el("div", "rp-s", x.snap || ""));
       const a = el("div", "rp-a");
       const mk = (label, fn, cls) => { const b = el("button", cls || "", label); b.type = "button"; b.onclick = async () => { try{ await fn(); c.remove(); gcLoad(true); }catch(e){ alert(e.message); } }; a.appendChild(b); };
-      if(x.message_id) mk(t("gcDelMsg"), async () => { await adm("report", "POST", {id: x.id, action: "resolve"}); const {r} = await api("global/delete", {method: "POST", body: JSON.stringify({id: x.message_id})}); if(!r.ok) throw new Error("HTTP " + r.status); }, "d");
+      if(x.message_id) mk(t("gcDelMsg"), async () => { await adm("report", "POST", {id: x.id, action: "resolve"}); const {r} = await api(x.kind === "status" ? "status/delete" : "global/delete", {method: "POST", body: JSON.stringify({id: x.message_id})}); if(!r.ok) throw new Error("HTTP " + r.status); }, "d");
       if(x.tid !== 1 && !x.dev && !x.muted) mk(t("gcMute"), async () => { await adm("global", "POST", {action: "mute", id: x.tid}); await adm("report", "POST", {id: x.id, action: "resolve"}); });
       mk(t("gcDone"), async () => { await adm("report", "POST", {id: x.id, action: "resolve"}); });
       c.appendChild(a); L.appendChild(c);
@@ -1128,14 +1243,15 @@ function gcBadge(n, mention){
   document.title = has ? "(" + (n > 99 ? "99+" : n) + ") " + baseTitle : baseTitle;
 }
 async function pingOnce(){
-  if(!ME || !$("gc").hidden) return;
+  if(!ME || !$("gc").hidden || !$("stv").hidden) return;
   try{
     const seen = gSeenGet(), {r, j} = await api("global/ping?after=" + seen);
     if(!r.ok || !j) return;
-    if(!seen){ gSeenSet(j.last); gcBadge(0); return; }
-    gcBadge(j.n, j.mention > 0);
-    if(j.n > 0 && j.last > lastNotified && document.hidden && window.Notification && Notification.permission === "granted"){
-      lastNotified = j.last; new Notification("NEXERA · " + t("gcTitle"), {body: j.mention > 0 ? t("gcMentionYou") : j.n + " " + t("gcNotifNew"), tag: "gc"});
+    clGlobalN = j.n; clRoomsN = j.rooms || 0;
+    if(!seen){ gSeenSet(j.last); clGlobalN = 0; gcBadge(clRoomsN, false); return; }
+    gcBadge(j.n + clRoomsN, j.mention > 0);
+    if((j.n + clRoomsN) > 0 && j.last >= 0 && (j.n + clRoomsN) !== lastNotified && document.hidden && window.Notification && Notification.permission === "granted"){
+      lastNotified = j.n + clRoomsN; new Notification("NEXERA · " + t("gcTitle"), {body: j.mention > 0 ? t("gcMentionYou") : (j.n + clRoomsN) + " " + t("gcNotifNew"), tag: "gc"});
     }
   }catch(e){}
 }
@@ -1226,7 +1342,7 @@ function gcSync(j, lim){
   });
 }
 function gcLow(){ let lo = 0; $("gcMsgs").querySelectorAll(".gr").forEach(r => { const id = Number(r.dataset.id); if(id && (!lo || id < lo)) lo = id; }); return lo; }
-function gcPaint(){
+function gcPaintBase(){
   const dev = IS_DEV(), blocked = (!dev && !gcOpenState) || (gcMutedState && ME.id !== 1);
   const note = $("gcNote");
   note.hidden = !(blocked || !gcOpenState);
@@ -1240,24 +1356,42 @@ function gcPaint(){
   const tg = $("gcToggle"); tg.hidden = !dev; tg.classList.toggle("closed", !gcOpenState);
   tg.setAttribute("aria-label", gcOpenState ? t("gcCloseT") : t("gcOpenT")); tg.title = tg.getAttribute("aria-label");
 }
+function gcHeader(){
+  const g = !gcRoom, tt = $("gcTitleT");
+  if(g){ tt.setAttribute("data-i18n", "gcTitle"); tt.textContent = t("gcTitle"); }
+  else { tt.removeAttribute("data-i18n"); tt.textContent = gcRoom.kind === "dm" ? "@" + gcRoom.name : gcRoom.name; }
+  gcPaint();
+}
+function gcPaint(){
+  gcPaintBase();
+  const g = !gcRoom;
+  $("gcRulesBtn").hidden = !g; $("gcInfoBtn").hidden = g; $("gcSub").classList.toggle("room", !g);
+  if(g) return;
+  $("gcRepBtn").hidden = true; $("gcToggle").hidden = true;
+  const blocked = gcMutedState && ME.id !== 1, note = $("gcNote"); note.hidden = !blocked; note.textContent = blocked ? t("gcMuted") : "";
+  ["gcInput", "gcSend", "gcStkBtn", "gcImgBtn", "gcMicBtn"].forEach(id => { $(id).disabled = blocked; });
+  $("gcSubT").textContent = gcRoom.kind === "dm" ? "Obrolan pribadi" : ((gcRoom.members ? gcRoom.members.length + " anggota" : "Grup"));
+}
 async function gcLoad(full){
   if(gcBusy) return; gcBusy = true;
   try{
     const sentAfter = gcLast, sentLow = full ? 0 : gcLow();
-    const {r, j} = await api("global/messages?after=" + (full ? 0 : sentAfter) + "&low=" + sentLow);
+    const {r, j} = await api((gcRoom ? "room/messages?room=" + gcRoom.id + "&" : "global/messages?") + "after=" + (full ? 0 : sentAfter) + "&low=" + sentLow);
     if(r.status === 401){ gcClose(); showLogin(true); return; }
     if(!r.ok || !j) return;
     if(full){ $("gcMsgs").innerHTML = ""; gcLast = 0; gcPrev = null; if(!(j.messages || []).length) $("gcMsgs").appendChild(gcEmpty()); }
     gcOpenState = j.open; gcMutedState = j.muted; if(!full) gcSync(j, sentAfter); gcAdd(j.messages || []);
-    gcOnline = j.online || {n: 0, names: []};
+    if(gcRoom && j.room){ gcRoom.role = j.room.role; if(j.members) gcRoom.members = j.members; }
+    gcOnline = gcRoom ? {n: 0, names: gcRoom.members || []} : (j.online || {n: 0, names: []});
     if(j.reactsFrom){ $("gcMsgs").querySelectorAll(".gr").forEach(r => { const id = Number(r.dataset.id); if(!id || id < j.reactsFrom) return; const list = (j.reacts && j.reacts[id]) || [], s = JSON.stringify(list); if(r._rs !== s){ r._rs = s; r._reacts = list; gcPaintReacts(r); } }); }
     const rn = $("gcRepN"); rn.hidden = !(j.reports > 0); rn.textContent = j.reports > 99 ? "99+" : String(j.reports || 0);
-    gSeenSet(Math.max(gSeenGet(), gcLast)); gcBadge(0);
+    if(!gcRoom){ gSeenSet(Math.max(gSeenGet(), gcLast)); gcBadge(clRoomsN, false); }
     gcPaint();
     if(full) $("gcMsgs").scrollTop = $("gcMsgs").scrollHeight;
   }catch(e){} finally{ gcBusy = false; }
 }
-function gcOpenView(){
+function gcOpenView(room){
+  gcRoom = room || null; $("gcMsgs").innerHTML = ""; gcLast = 0; gcPrev = null; gcClearCtx(); $("gcInput").value = ""; $("gcForm").classList.remove("has-text"); gcOpenState = true; gcMutedState = false; gcHeader();
   if(window.Notification && Notification.permission === "default" && !store.get("nexera_notif_asked", 0)){ store.set("nexera_notif_asked", 1); try{ Notification.requestPermission(); }catch(e){} }
   $("gc").hidden = false; closeSide(); gcPaint(); gcLoad(true);
   clearInterval(gcTimer); gcTimer = setInterval(() => { if(!document.hidden) gcLoad(false); }, 2500);
@@ -1272,7 +1406,8 @@ async function gcSend(payload){
     $("gcMsgs").scrollTop = $("gcMsgs").scrollHeight;
   } else $("gcSend").disabled = true;
   try{
-    const {r, j} = await api("global/send", {method: "POST", body: JSON.stringify(payload)});
+    if(gcRoom) payload.room = gcRoom.id;
+    const {r, j} = await api(gcRoom ? "room/send" : "global/send", {method: "POST", body: JSON.stringify(payload)});
     if(r.status === 401){ if(row) row.remove(); gcClose(); showLogin(true); return false; }
     if(!r.ok){
       if(row) row.remove();
@@ -1304,13 +1439,14 @@ async function askUsername(){
   return false;
 }
 /* tombol & form */
-$("gcBtn").onclick = gcOpenView;
+$("gcBtn").onclick = clOpen;
 $("gcRepBtn").onclick = gcOpenReports;
 $("gcRepsX").onclick = () => { $("gcReps").hidden = true; };
-document.querySelector(".gc-ttl").onclick = gcOnlineSheet;
+document.querySelector(".gc-ttl").onclick = () => gcRoom ? gcRoomInfo() : gcOnlineSheet();
+$("gcInfoBtn").onclick = gcRoomInfo;
 $("gcCtxX").onclick = () => { if(gcEditing){ $("gcInput").value = ""; $("gcForm").classList.remove("has-text"); } gcClearCtx(); };
 $("gcSheet").onclick = e => { if(e.target.id === "gcSheet") $("gcSheet").hidden = true; };
-$("gcBack").onclick = gcClose;
+$("gcBack").onclick = () => { gcClose(); clOpen(); };
 $("gcRulesBtn").onclick = () => { $("gcRules").hidden = false; };
 $("gcRulesOk").onclick = () => { $("gcRules").hidden = true; };
 $("gcToggle").onclick = async () => { try{ await adm("global", "POST", {action: gcOpenState ? "close" : "open"}); gcLoad(false); }catch(e){ alert(e.message); } };
@@ -1411,7 +1547,7 @@ const EDICO = {
   x: '<path d="M6 6l12 12M18 6L6 18"/>', plus: '<path d="M12 5v14M5 12h14"/>',
   folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
-  play: '<path d="M7 5l12 7-12 7z"/>',
+  play: '<path d="M7 5l12 7-12 7z"/>', pause: '<path d="M8 5v14M16 5v14"/>',
   rocket: '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 9-5c0 3-1 7-5 11a22 22 0 0 1-4 2z"/><circle cx="15" cy="9" r="1.5"/>',
   undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', redo: '<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
@@ -1808,6 +1944,251 @@ function edInit(){
 }
 edInit();
 window.addEventListener("pagehide", () => { if(ED.pid && ED.dirty.size) edSaveNow(); });
+
+/* ===== Obrolan (grup & pribadi) ===== */
+let clGlobalN = 0, clRoomsN = 0;
+const clTime = d => { const x = new Date(d), n = new Date(); return x.toDateString() === n.toDateString() ? x.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) : x.toLocaleDateString(undefined, {day: "numeric", month: "short"}); };
+const clAv = (name, kind) => {
+  const a = el("div", "cl-av");
+  if(kind === "global"){ a.innerHTML = edIco("code", 1) && '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'; a.style.background = "linear-gradient(135deg,var(--accent),var(--accent-2))"; }
+  else { a.textContent = (name || "?").replace(/^@/, "").charAt(0).toUpperCase(); a.style.background = "hsl(" + gcHue(name || "?") + " 55% 46%)"; }
+  return a;
+};
+function clSheet(items){
+  const box = $("clSheetBox"); box.innerHTML = "";
+  items.forEach(([label, fn, cls]) => { const b = el("button", cls || "", label); b.type = "button"; b.onclick = () => { $("clSheet").hidden = true; if(fn) fn(); }; box.appendChild(b); });
+  const c = el("button", "cancel", "Batal"); c.type = "button"; c.onclick = () => { $("clSheet").hidden = true; }; box.appendChild(c); $("clSheet").hidden = false;
+}
+async function clOpen(){ $("cl").hidden = false; closeSide(); clRender([]); await clLoad(); clearInterval(clOpen.t); clOpen.t = setInterval(() => { if($("cl").hidden) clearInterval(clOpen.t); else if(!document.hidden) clLoad(); }, 8000); }
+function clClose(){ $("cl").hidden = true; clearInterval(clOpen.t); }
+async function clLoad(){
+  try{
+    const {r, j} = await api("room/list");
+    if(r.status === 401){ clClose(); showLogin(true); return; }
+    if(!r.ok || !j) return;
+    clRoomsN = j.items.reduce((s, x) => s + x.unread, 0); clRender(j.items);
+    try{ const p = await api("global/ping?after=" + gSeenGet()); if(p.r.ok && p.j && gSeenGet()){ clGlobalN = p.j.n; clRender(j.items); gcBadge(clGlobalN + clRoomsN, p.j.mention > 0); } }catch(e){}
+  }catch(e){}
+}
+function clRender(items){
+  const L = $("clList"); L.innerHTML = "";
+  const mk = (name, sub, unread, av, fn, time) => {
+    const b = el("button", "cl-it"); b.type = "button"; b.appendChild(av);
+    const m = el("div", "cl-mid"); m.appendChild(el("b", "", name)); m.appendChild(el("span", "", sub || "")); b.appendChild(m);
+    const r = el("div", "cl-meta"); if(time) r.appendChild(el("small", "", time)); if(unread > 0) r.appendChild(el("i", "gbadge", unread > 99 ? "99+" : String(unread))); b.appendChild(r);
+    b.onclick = fn; L.appendChild(b);
+  };
+  mk("Chat Global", "Obrolan terbuka untuk semua pengguna", clGlobalN, clAv("", "global"), () => { clClose(); gcOpenView(null); });
+  items.forEach(x => mk(x.kind === "dm" ? "@" + x.name : x.name, x.last || (x.kind === "group" ? x.n + " anggota" : "Obrolan pribadi"), x.unread, clAv(x.name, x.kind), () => { clClose(); gcOpenView({id: x.id, kind: x.kind, name: x.name, role: x.role, members: null}); }, x.last ? clTime(x.t) : ""));
+  if(!items.length) L.appendChild(el("p", "ed-hint", "Belum ada grup atau pesan pribadi. Ketuk + untuk memulai."));
+}
+async function clNewGroup(){
+  const name = prompt("Nama grup:"); if(!name) return;
+  const mem = prompt("Tambahkan anggota (username dipisah koma, boleh kosong):", "") || "";
+  try{
+    const {r, j} = await api("room/create", {method: "POST", body: JSON.stringify({name, members: mem.split(/[,\s]+/).filter(Boolean)})});
+    if(!r.ok) throw new Error((j && j.error && j.error.message) || ("HTTP " + r.status));
+    if(j.missing && j.missing.length) alert("Username tidak ditemukan: " + j.missing.join(", "));
+    clClose(); gcOpenView({id: j.id, kind: "group", name: name.trim(), role: "admin", members: null});
+  }catch(e){ alert(e.message); }
+}
+async function clNewDm(uname){
+  const u = uname || prompt("Username tujuan (tanpa @):"); if(!u) return;
+  try{
+    const {r, j} = await api("room/dm", {method: "POST", body: JSON.stringify({username: u})});
+    if(!r.ok) throw new Error((j && j.error && j.error.message) || ("HTTP " + r.status));
+    clClose(); gcOpenView({id: j.id, kind: "dm", name: j.name, role: "member", members: null});
+  }catch(e){ alert(e.message); }
+}
+async function gcRoomInfo(){
+  if(!gcRoom) return;
+  try{
+    const {r, j} = await api("room/info?id=" + gcRoom.id); if(!r.ok || !j) return;
+    const sh = $("gcSheet"), box = $("gcSheetBox"); box.innerHTML = "";
+    const add = (label, fn, cls) => { const b = el("button", cls || "", label); b.type = "button"; b.onclick = () => { sh.hidden = true; fn(); }; box.appendChild(b); };
+    box.appendChild(el("div", "sh-h", (j.room.kind === "dm" ? "@" + gcRoom.name : j.room.name) + " · " + j.members.length + " anggota"));
+    const leave = async () => { if(!confirm(j.room.kind === "dm" ? "Hapus obrolan ini dari daftar Anda?" : "Keluar dari grup ini?")) return; try{ await api("room/leave", {method: "POST", body: JSON.stringify({id: gcRoom.id})}); gcClose(); clOpen(); }catch(e){} };
+    if(j.room.kind === "group"){
+      j.members.forEach(m => { const b = el("button", "", "@" + m.username + (m.role === "admin" ? " · admin" : "") + (m.me ? " · kamu" : "")); b.type = "button"; b.onclick = () => { sh.hidden = true; gcMemberMenu(j.room, m); }; box.appendChild(b); });
+      if(j.room.role === "admin"){
+        add("Tambah anggota", async () => { const u = prompt("Username yang ditambahkan:"); if(!u) return; try{ const {r: r2, j: j2} = await api("room/add", {method: "POST", body: JSON.stringify({id: gcRoom.id, username: u})}); if(!r2.ok) throw new Error((j2 && j2.error && j2.error.message) || ("HTTP " + r2.status)); gcLoad(true); }catch(e){ alert(e.message); } });
+        add("Ubah nama grup", async () => { const n = prompt("Nama grup baru:", gcRoom.name); if(!n) return; try{ const {r: r2, j: j2} = await api("room/rename", {method: "POST", body: JSON.stringify({id: gcRoom.id, name: n})}); if(!r2.ok) throw new Error((j2 && j2.error && j2.error.message) || ("HTTP " + r2.status)); gcRoom.name = n.trim(); gcHeader(); }catch(e){ alert(e.message); } });
+      }
+      add("Keluar grup", leave, "danger");
+    } else {
+      const peer = j.members.find(x => !x.me);
+      if(peer) add((j.blocked ? "Buka blokir @" : "Blokir @") + peer.username, async () => { if(!j.blocked && !confirm("Blokir @" + peer.username + "? Kalian tidak bisa saling berkirim pesan.")) return; try{ await api(j.blocked ? "room/unblock" : "room/block", {method: "POST", body: JSON.stringify({username: peer.username})}); }catch(e){} });
+      add("Hapus obrolan", leave, "danger");
+    }
+    const c = el("button", "cancel", "Tutup"); c.type = "button"; c.onclick = () => { sh.hidden = true; }; box.appendChild(c);
+    sh.hidden = false;
+  }catch(e){}
+}
+function gcMemberMenu(room, m){
+  if(m.me) return;
+  const sh = $("gcSheet"), box = $("gcSheetBox"); box.innerHTML = "";
+  const add = (label, fn, cls) => { const b = el("button", cls || "", label); b.type = "button"; b.onclick = () => { sh.hidden = true; fn(); }; box.appendChild(b); };
+  box.appendChild(el("div", "sh-h", "@" + m.username));
+  add("Kirim pesan pribadi", () => { gcClose(); clNewDm(m.username); });
+  if(room.role === "admin"){
+    if(m.role !== "admin") add("Jadikan admin", async () => { try{ await api("room/promote", {method: "POST", body: JSON.stringify({id: gcRoom.id, username: m.username})}); }catch(e){} });
+    add("Keluarkan dari grup", async () => { if(!confirm("Keluarkan @" + m.username + "?")) return; try{ await api("room/kick", {method: "POST", body: JSON.stringify({id: gcRoom.id, username: m.username})}); gcLoad(true); }catch(e){} }, "danger");
+  }
+  const c = el("button", "cancel", "Tutup"); c.type = "button"; c.onclick = () => { sh.hidden = true; }; box.appendChild(c);
+  sh.hidden = false;
+}
+/* ===== Status ===== */
+const ST_BG = ["#6366f1", "#e5484d", "#0ea5e9", "#16a34a", "#f59e0b", "#a855f7", "#111827", "#db2777"];
+let stGroups = [], stMine = null, stCur = null, stRaf = 0, stCompose = {mode: "text", bg: ST_BG[0], img: null};
+function stClose(){ $("st").hidden = true; stViewClose(); $("stc").hidden = true; }
+async function stOpen(){ $("st").hidden = false; closeSide(); await stLoad(); }
+async function stLoad(){
+  try{
+    const {r, j} = await api("status/list");
+    if(r.status === 401){ stClose(); showLogin(true); return; }
+    if(!r.ok || !j) return;
+    const map = new Map();
+    j.items.slice().reverse().forEach(s => { let g = map.get(s.uid); if(!g){ g = {uid: s.uid, name: s.name, ver: s.ver, mine: s.mine, items: []}; map.set(s.uid, g); } g.items.push(s); });
+    const all = [...map.values()]; all.forEach(g => { g.unseen = g.items.some(x => !x.seen); g.last = g.items[g.items.length - 1].t; });
+    stMine = all.find(g => g.mine) || null; stGroups = all.filter(g => !g.mine).sort((a, b) => (b.unseen - a.unseen) || (new Date(b.last) - new Date(a.last)));
+    stRender();
+  }catch(e){}
+}
+function stAv(g, size){
+  const a = el("div", "st-av" + (g.unseen || g.mine ? " new" : ""));
+  const i = el("div", "st-avi", (g.name || "?").charAt(0).toUpperCase()); i.style.background = "hsl(" + gcHue(g.name || "?") + " 55% 46%)"; a.appendChild(i); return a;
+}
+function stRender(){
+  const L = $("stList"); L.innerHTML = "";
+  const me = el("button", "st-row"); me.type = "button";
+  const mg = stMine || {name: ME.username || "?", items: [], mine: true, unseen: false};
+  const av = stAv(mg); if(!stMine){ const p = el("span", "st-plus"); p.innerHTML = edIco("plus", 14); av.appendChild(p); }
+  me.appendChild(av); const mm = el("div", "st-mid"); mm.appendChild(el("b", "", "Status saya")); mm.appendChild(el("span", "", stMine ? stMine.items.length + " status · " + clTime(stMine.last) : "Ketuk untuk menambah status")); me.appendChild(mm);
+  me.onclick = () => { if(stMine) stOpenGroup(stMine, 0); else stNew(); }; L.appendChild(me);
+  if(stGroups.length) L.appendChild(el("div", "st-h", "Pembaruan terbaru"));
+  stGroups.forEach(g => {
+    const b = el("button", "st-row"); b.type = "button"; b.appendChild(stAv(g));
+    const m = el("div", "st-mid"); const nm = el("b", "", g.name); if(g.ver) nm.appendChild(vbadge()); m.appendChild(nm); m.appendChild(el("span", "", g.items.length + " status · " + clTime(g.last))); b.appendChild(m);
+    b.onclick = () => stOpenGroup(g, Math.max(0, g.items.findIndex(x => !x.seen))); L.appendChild(b);
+  });
+  if(!stGroups.length) L.appendChild(el("p", "ed-hint", "Belum ada status dari pengguna lain."));
+}
+function stViewClose(){ cancelAnimationFrame(stRaf); stRaf = 0; $("stv").hidden = true; stCur = null; }
+function stOpenGroup(g, idx){ stCur = {g, i: idx}; $("stv").hidden = false; stShow(); }
+function stShow(){
+  cancelAnimationFrame(stRaf);
+  const {g, i} = stCur, s = g.items[i]; if(!s){ stViewClose(); stLoad(); return; }
+  const bars = $("stvBars"); bars.innerHTML = ""; g.items.forEach((x, k) => { const b = el("div", "stv-bar"); const f = el("i"); f.style.width = k < i ? "100%" : "0"; b.appendChild(f); bars.appendChild(b); });
+  $("stvName").textContent = g.name + " · " + clTime(s.t); $("stvAv").textContent = (g.name || "?").charAt(0).toUpperCase(); $("stvAv").style.background = "hsl(" + gcHue(g.name || "?") + " 55% 46%)";
+  const c = $("stvBody"); c.innerHTML = ""; c.style.background = s.kind === "text" ? s.bg : "#000";
+  if(s.kind === "text"){ const t0 = el("div", "stv-text"); t0.textContent = s.text; c.appendChild(t0); }
+  else { const im = document.createElement("img"); im.src = s.media; im.alt = "status"; c.appendChild(im); if(s.text){ const cp = el("div", "stv-cap"); cp.textContent = s.text; c.appendChild(cp); } }
+  const mine = g.mine; $("stvViews").hidden = !mine; $("stvViews").textContent = mine ? (s.views || 0) + " penonton" : "";
+  if(!mine && !s.seen){ s.seen = true; api("status/view", {method: "POST", body: JSON.stringify({id: s.id})}).catch(() => {}); }
+  const dur = s.kind === "image" ? 6000 : 5000, t0 = performance.now(), fill = bars.children[i].firstChild;
+  const tick = now => { const p = Math.min(1, (now - t0) / dur); fill.style.width = (p * 100) + "%"; if(p >= 1){ stNext(); return; } stRaf = requestAnimationFrame(tick); };
+  stRaf = requestAnimationFrame(tick);
+}
+function stNext(){ if(!stCur) return; if(stCur.i + 1 < stCur.g.items.length){ stCur.i++; stShow(); } else { stViewClose(); stLoad(); } }
+function stPrev(){ if(!stCur) return; if(stCur.i > 0){ stCur.i--; stShow(); } else stShow(); }
+function stMore(){
+  if(!stCur) return; const {g, i} = stCur, s = g.items[i]; cancelAnimationFrame(stRaf);
+  const resume = () => { if(stCur) stShow(); };
+  const items = [];
+  if(g.mine){ items.push(["Lihat penonton", async () => { try{ const {r, j} = await api("status/viewers?id=" + s.id); const names = r.ok && j.items.length ? j.items.map(x => "@" + x.name).join("\n") : "Belum ada penonton."; alert(names); }catch(e){} resume(); }]); }
+  else items.push(["Laporkan status", () => stReportMenu(s)]);
+  if(g.mine || IS_DEV()) items.push(["Hapus status", async () => { if(!confirm("Hapus status ini?")) { resume(); return; } try{ await api("status/delete", {method: "POST", body: JSON.stringify({id: s.id})}); }catch(e){} stViewClose(); stLoad(); }, "danger"]);
+  items.push(["Lanjutkan", resume]);
+  clSheetIn("stSheet", "stSheetBox", items);
+}
+function clSheetIn(wrapId, boxId, items){
+  const box = $(boxId); box.innerHTML = "";
+  items.forEach(([label, fn, cls]) => { const b = el("button", cls || "", label); b.type = "button"; b.onclick = () => { $(wrapId).hidden = true; if(fn) fn(); }; box.appendChild(b); });
+  $(wrapId).hidden = false;
+}
+function stReportMenu(s){
+  clSheetIn("stSheet", "stSheetBox", [["Toxic / bahasa kasar", () => stReport(s, "kasar")], ["Konten 18+", () => stReport(s, "18plus")], ["SARA / rasis", () => stReport(s, "sara")], ["Spam / promosi", () => stReport(s, "spam")], ["Lainnya", () => stReport(s, "lain")], ["Batal", () => { if(stCur) stShow(); }]]);
+}
+async function stReport(s, reason){ try{ const {r, j} = await api("status/report", {method: "POST", body: JSON.stringify({id: s.id, reason})}); alert(r.ok ? "Laporan terkirim. Terima kasih." : ((j && j.error && j.error.message) || "Gagal melaporkan.")); }catch(e){} if(stCur) stShow(); }
+function stNew(){ clSheetIn("stSheet2", "stSheetBox2", [["Status teks", () => stComposeOpen("text")], ["Status foto", () => $("stFile").click()], ["Batal"]]); }
+function stComposeOpen(mode, img){
+  stCompose = {mode, bg: stCompose.bg || ST_BG[0], img: img || null};
+  const c = $("stc"); c.hidden = false; $("stcText").value = ""; $("stcCap").value = "";
+  $("stcText").hidden = mode !== "text"; $("stcCap").hidden = mode !== "image"; $("stcImg").hidden = mode !== "image"; $("stcColors").hidden = mode !== "text";
+  if(img) $("stcImg").src = "data:" + img.mime + ";base64," + img.data;
+  stcPaint(); (mode === "text" ? $("stcText") : $("stcCap")).focus();
+}
+function stcPaint(){ $("stc").style.background = stCompose.mode === "text" ? stCompose.bg : "#000"; $("stcColors").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.c === stCompose.bg)); }
+async function stSend(){
+  const body = {kind: stCompose.mode}; if(stCompose.mode === "text"){ body.text = $("stcText").value.trim(); body.bg = stCompose.bg; if(!body.text) return; } else { body.text = $("stcCap").value.trim(); body.mime = stCompose.img.mime; body.data = stCompose.img.data; }
+  $("stcSend").disabled = true;
+  try{
+    const {r, j} = await api("status/create", {method: "POST", body: JSON.stringify(body)});
+    if(!r.ok) throw new Error((j && j.error && j.error.message) || ("HTTP " + r.status));
+    $("stc").hidden = true; await stLoad();
+  }catch(e){ alert(e.message); } finally{ $("stcSend").disabled = false; }
+}
+/* ===== Musik (pratinjau iTunes + embed YouTube) ===== */
+const MU = {list: [], idx: -1, tab: "s"};
+const muAudio = new Audio(); muAudio.preload = "none";
+function muPaint(){
+  const it = MU.list[MU.idx], bar = $("muBar"); bar.hidden = !it;
+  if(it){ $("muArt").src = it.art; $("muTitle").textContent = it.title; $("muArtist").textContent = it.artist; }
+  $("muPlay").innerHTML = edIco(muAudio.paused ? "play" : "pause", 22);
+  $("muList").querySelectorAll(".mu-it").forEach((n, k) => n.classList.toggle("on", k === MU.idx));
+}
+function muPlay(i){ const it = MU.list[i]; if(!it) return; MU.idx = i; muAudio.src = it.preview; muAudio.play().catch(() => {}); muPaint(); }
+function muNext(d){ if(!MU.list.length) return; muPlay((MU.idx + d + MU.list.length) % MU.list.length); }
+async function muSearch(){
+  const q = $("muQ").value.trim(); if(q.length < 2) return;
+  const L = $("muList"); L.innerHTML = ""; L.appendChild(el("p", "ed-hint", "Mencari…"));
+  try{
+    const {r, j} = await api("music/search?q=" + encodeURIComponent(q));
+    if(!r.ok) throw new Error((j && j.error && j.error.message) || ("HTTP " + r.status));
+    MU.list = j.items; MU.idx = -1; L.innerHTML = "";
+    if(!j.items.length){ L.appendChild(el("p", "ed-hint", "Lagu tidak ditemukan.")); return; }
+    j.items.forEach((it, k) => {
+      const b = el("button", "mu-it"); b.type = "button";
+      const im = document.createElement("img"); im.src = it.art; im.alt = ""; im.loading = "lazy"; b.appendChild(im);
+      const m = el("div", "mu-mid"); m.appendChild(el("b", "", it.title)); m.appendChild(el("span", "", it.artist + (it.album ? " · " + it.album : ""))); b.appendChild(m);
+      const p = el("span", "mu-pl"); p.innerHTML = edIco("play", 18); b.appendChild(p);
+      b.onclick = () => { if(MU.idx === k && !muAudio.paused) muAudio.pause(); else if(MU.idx === k) muAudio.play().catch(() => {}); else muPlay(k); muPaint(); };
+      L.appendChild(b);
+    });
+  }catch(e){ L.innerHTML = ""; L.appendChild(el("p", "ed-hint", e.message)); }
+}
+function muYtId(u){
+  const m = String(u).trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|music\.youtube\.com\/watch\?(?:[^#]*&)?v=)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function muYtGo(){
+  const id = muYtId($("muYt").value); if(!id){ alert("Link YouTube tidak dikenali."); return; }
+  muAudio.pause(); muPaint();
+  const box = $("muYtBox"); box.innerHTML = "";
+  const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.setAttribute("allowfullscreen", ""); f.title = "YouTube"; box.appendChild(f);
+}
+function muTab(k){ MU.tab = k; $("muPaneS").hidden = k !== "s"; $("muPaneY").hidden = k !== "y"; $("muTabS").classList.toggle("on", k === "s"); $("muTabY").classList.toggle("on", k === "y"); if(k === "s") $("muYtBox").innerHTML = ""; }
+function muOpen(){ $("mu").hidden = false; closeSide(); muPaint(); }
+function muClose(){ $("mu").hidden = true; muAudio.pause(); $("muYtBox").innerHTML = ""; muPaint(); }
+function socialInit(){
+  $("clBack").onclick = clClose; $("clNew").onclick = () => clSheet([["Grup baru", clNewGroup], ["Pesan pribadi", () => clNewDm()]]);
+  $("clSheet").onclick = e => { if(e.target.id === "clSheet") $("clSheet").hidden = true; };
+  $("stBtn").onclick = stOpen; $("stBack").onclick = stClose; $("stNewT").onclick = () => stComposeOpen("text"); $("stNewP").onclick = () => $("stFile").click();
+  $("stFile").onchange = async e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if(!f) return; if(!/^image\//.test(f.type)){ alert("Pilih file gambar."); return; } try{ const c = await gcCompress(f); stComposeOpen("image", c); }catch(err){ alert("Gambar tidak bisa dipakai."); } };
+  $("stcClose").onclick = () => { $("stc").hidden = true; }; $("stcSend").onclick = stSend;
+  const cb = $("stcColors"); ST_BG.forEach(c => { const b = el("button"); b.type = "button"; b.dataset.c = c; b.style.background = c; b.onclick = () => { stCompose.bg = c; stcPaint(); }; cb.appendChild(b); });
+  $("stvClose").onclick = () => { stViewClose(); stLoad(); }; $("stvMore").onclick = stMore;
+  $("stvL").onclick = stPrev; $("stvR").onclick = stNext;
+  ["stSheet", "stSheet2"].forEach(id => { $(id).onclick = e => { if(e.target.id === id){ $(id).hidden = true; if(id === "stSheet" && stCur) stShow(); } }; });
+  $("muBtn").onclick = muOpen; $("muBack").onclick = muClose; $("muGo").onclick = muSearch; $("muQ").addEventListener("keydown", e => { if(e.key === "Enter") muSearch(); });
+  $("muTabS").onclick = () => muTab("s"); $("muTabY").onclick = () => muTab("y"); $("muYtGo").onclick = muYtGo; $("muYt").addEventListener("keydown", e => { if(e.key === "Enter") muYtGo(); });
+  $("muPlay").onclick = () => { if(MU.idx < 0 && MU.list.length) muPlay(0); else if(muAudio.paused) muAudio.play().catch(() => {}); else muAudio.pause(); muPaint(); };
+  $("muPrev").onclick = () => muNext(-1); $("muNext").onclick = () => muNext(1);
+  muAudio.addEventListener("ended", () => muNext(1)); muAudio.addEventListener("play", muPaint); muAudio.addEventListener("pause", muPaint);
+  muAudio.addEventListener("timeupdate", () => { $("muProg").style.width = (muAudio.duration ? (muAudio.currentTime / muAudio.duration * 100) : 0) + "%"; });
+  document.querySelectorAll("#cl [data-ico], #st [data-ico], #mu [data-ico], #stv [data-ico], #stc [data-ico]").forEach(n => { n.innerHTML = edIco(n.dataset.ico, Number(n.dataset.s) || 22); });
+}
+socialInit();
 
 /* ===== Tema terang/gelap ===== */
 function curTheme(){ return document.documentElement.dataset.theme === "dark" ? "dark" : "light"; }
