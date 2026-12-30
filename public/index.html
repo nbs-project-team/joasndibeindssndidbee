@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NEXERA AI</title>
-<meta name="description" content="NEXERA AI, asisten chat dengan model NEXERA v1 tanpa sensor.">
+<meta name="description" content="NEXERA AI, asisten chat dengan model NEXERA 5.5.">
 <meta name="theme-color" content="#FAF9F5">
 <script>(function(){try{var m=null;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/nexera_theme$/.test(k)){m=JSON.parse(localStorage.getItem(k));break}}if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=m;var c=document.querySelector('meta[name=theme-color]');if(c)c.content=m==="dark"?"#262624":"#FAF9F5"}catch(e){}})()</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27gold%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23F3B58A%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23D97757%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23B4532F%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M10%2046%20L6%2022%20L21%2032%20L32%2014%20L43%2032%20L58%2022%20L54%2046%20Z%27%20fill%3D%27url%28%23gold%29%27%20stroke%3D%27url%28%23gold%29%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27/%3E%3Crect%20x%3D%279%27%20y%3D%2749%27%20width%3D%2746%27%20height%3D%278%27%20rx%3D%273%27%20fill%3D%27url%28%23gold%29%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2720%27%20r%3D%273.8%27%20fill%3D%27url%28%23gold%29%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2711.5%27%20r%3D%274.2%27%20fill%3D%27url%28%23gold%29%27/%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%2720%27%20r%3D%273.8%27%20fill%3D%27url%28%23gold%29%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2753%27%20r%3D%271.8%27%20fill%3D%27%23fff%27%20opacity%3D%27.9%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2753%27%20r%3D%271.8%27%20fill%3D%27%23fff%27%20opacity%3D%27.9%27/%3E%3Ccircle%20cx%3D%2744%27%20cy%3D%2753%27%20r%3D%271.8%27%20fill%3D%27%23fff%27%20opacity%3D%27.9%27/%3E%3Cpath%20d%3D%27M32%2022%20L36%2032%20L32%2040%20L28%2032%20Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.28%27/%3E%3C/svg%3E">
@@ -629,11 +629,171 @@ body:not(.authed) .app{display:none}
 .mu-bar-in{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px}
 .mu-bar-in img{width:42px;height:42px;border-radius:8px;object-fit:cover}
 .gc-ttl small.room i{display:none}
+/* ===== v5.5: desain baru ===== */
+:root{--grad:linear-gradient(135deg,var(--accent),var(--accent-2));--glow:color-mix(in srgb,var(--accent) 36%,transparent);--ease:cubic-bezier(.22,1,.36,1);--v2:#8b5cf6;--ok:#3fb97a}
+*{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+.scroll,.ov-body,.gc-msgs,.ed-tree-l,.ed-sheet-box,.ed-modal-card,.abody{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ambient i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:.55;will-change:transform}
+.ambient i:nth-child(1){left:-22vmax;top:-28vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 24%,transparent),transparent);animation:amb1 26s ease-in-out infinite alternate}
+.ambient i:nth-child(2){right:-28vmax;top:8vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--v2) 17%,transparent),transparent);animation:amb2 32s ease-in-out infinite alternate}
+.ambient i:nth-child(3){left:8vmax;bottom:-38vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent-2) 15%,transparent),transparent);animation:amb1 38s ease-in-out infinite alternate-reverse}
+@keyframes amb1{to{transform:translate3d(8vmax,6vmax,0) scale(1.08)}}
+@keyframes amb2{to{transform:translate3d(-9vmax,8vmax,0) scale(1.12)}}
+@keyframes floaty{50%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes shimmer{to{transform:translateX(120%)}}
+@keyframes popin{from{transform:scale(.6);opacity:.4}}
+@media (max-width:820px){.ambient i:nth-child(3){display:none}}
+html,body{background:var(--bg)}
+.app{position:relative;z-index:1}
+.app,.main,.scroll,.top,.dock{background:transparent}
+.dock::before{height:36px;top:-36px;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 85%,transparent))}
+/* sentuhan & riak */
+.tbtn,.mbtn,.icon-btn,.chip,.tile,.new,.item,.send,.lbtn,.btn,.abtn,.atab,.cl-it,.st-row,.mu-it,.profile,.rc,.pf-row{transition:transform .2s var(--ease),background-color .2s,box-shadow .25s,border-color .2s,opacity .2s}
+.tbtn:active,.mbtn:active,.icon-btn:active,.chip:active,.tile:active,.new:active,.item:active,.lbtn:active,.btn:active,.abtn:active,.atab:active,.profile:active,.rc:active,.send:not(:disabled):active{transform:scale(.94)}
+.cl-it:active,.st-row:active,.mu-it:active,.pf-row:active{transform:scale(.985)}
+@media (hover:hover){.new:hover,.chip:hover,.tile:hover,.btn:hover,.abtn:hover{transform:translateY(-2px)}}
+.rip-wrap{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:rip .65s var(--ease) forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.avt{position:relative;overflow:hidden}
+.avt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* sidebar */
+.side{background:color-mix(in srgb,var(--side) 95%,var(--accent));border-right:1px solid var(--line)}
+.wordmark{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.brand .logo{filter:drop-shadow(0 3px 10px var(--glow));animation:floaty 6s ease-in-out infinite}
+.new{border-radius:14px;position:relative}
+.new svg{background:var(--grad);box-shadow:0 4px 12px var(--glow)}
+.item.on{background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:inset 3px 0 0 var(--accent)}
+.profile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 10px;position:relative}
+.avring{display:grid;place-items:center;padding:2.5px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p,0)*1%),var(--line) 0);flex:none}
+.avring .avatar{border:2px solid var(--card);width:34px;height:34px}
+.top{position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+/* hero */
+.hero{position:relative;gap:16px}
+.hero h1{flex-direction:column;gap:14px;font-weight:600}
+.hero h1 .logo{width:72px;height:72px;filter:drop-shadow(0 12px 32px var(--glow));animation:floaty 6s ease-in-out infinite}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .hsub{color:var(--ink-2);max-width:30em;font-size:15.5px;line-height:1.55;margin:-4px 0 0}
+.hero>*{animation:rise .6s var(--ease) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}.hero>*:nth-child(4){animation-delay:.24s}
+.chips .chip{border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--card) 90%,transparent);max-width:min(340px,100%)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(580px,100%);margin-top:6px}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:20px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);text-align:left;position:relative;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.08)}
+.tile .ti{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff}
+.tile b{display:block;font-size:14.5px}.tile small{display:block;color:var(--ink-3);font-size:12px;margin-top:2px;line-height:1.3}
+.tile:nth-child(1) .ti{background:linear-gradient(135deg,#f97316,#ef4444)}.tile:nth-child(2) .ti{background:linear-gradient(135deg,#a855f7,#6366f1)}
+.tile:nth-child(3) .ti{background:linear-gradient(135deg,#ec4899,#f43f5e)}.tile:nth-child(4) .ti{background:linear-gradient(135deg,#0ea5e9,#14b8a6)}
+/* kolom input */
+.box{border-radius:28px;padding:14px 12px 10px 18px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1.5px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.14);transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
+.box:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.box:focus-within{border-color:color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:0 12px 44px rgba(0,0,0,.2),0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent);transform:translateY(-1px)}
+.box textarea{font-size:16.5px;line-height:1.5}
+.tbtn{width:38px;height:38px;border-radius:50%;background:var(--soft)}
+.mbtn{border-radius:999px;background:var(--soft);padding:8px 12px 8px 14px;font-weight:500}
+.send{width:42px;height:42px;border-radius:50%;background:var(--grad);box-shadow:0 6px 18px var(--glow)}
+.send:not(:disabled){animation:popin .35s var(--ease)}
+.send:hover:not(:disabled){background:var(--grad);filter:brightness(1.08)}
+/* pesan */
+.msg.user .body{background:var(--grad);color:#fff;border-radius:22px 22px 6px 22px;box-shadow:0 8px 22px var(--glow)}
+/* login */
+.login{isolation:isolate}
+.login::before,.login::after{content:"";position:absolute;border-radius:50%;z-index:-1;will-change:transform}
+.login::before{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 30%,transparent),transparent);animation:amb1 18s ease-in-out infinite alternate}
+.login::after{width:60vmax;height:60vmax;right:-25vmax;bottom:-25vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--v2) 24%,transparent),transparent);animation:amb2 22s ease-in-out infinite alternate}
+.lcard{padding:32px 24px 22px;border-radius:30px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.lcard .logo.lg{width:76px;height:76px;filter:drop-shadow(0 12px 30px var(--glow));animation:floaty 5s ease-in-out infinite}
+.lcard h1{font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lfield{position:relative}
+.lfield .lico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-3);display:grid;pointer-events:none}
+.lfield input{padding-left:44px!important;border-radius:14px!important}
+.lfield input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.lbtn{background:var(--grad);color:#fff;border-radius:14px;box-shadow:0 10px 26px var(--glow);position:relative;overflow:hidden}
+.lbtn::after{content:"";position:absolute;inset:0;width:50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-120%);animation:shimmer 3.4s ease-in-out infinite}
+.lfeat{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.lfeat span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--soft);font-size:12.5px;color:var(--ink-2)}
+.lfoot{margin-top:14px;font-size:12px;color:var(--ink-3)}
+/* panel developer */
+#admin .ahead{position:relative;overflow:hidden;padding:12px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--bg)),color-mix(in srgb,var(--v2) 14%,var(--bg)))}
+#admin .ahead h2{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#admin .atabs{position:sticky;top:0;background:var(--bg);z-index:2}
+.atab{transition:all .25s var(--ease)}
+.atab.on{background:var(--grad);color:#fff;box-shadow:0 6px 16px var(--glow)}
+.acard{border-radius:18px;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;animation:rise .45s var(--ease) both}
+.acard:nth-child(2){animation-delay:.04s}.acard:nth-child(3){animation-delay:.08s}.acard:nth-child(4){animation-delay:.12s}.acard:nth-child(5){animation-delay:.16s}.acard:nth-child(6){animation-delay:.2s}.acard:nth-child(n+7){animation-delay:.24s}
+@media (hover:hover){.acard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}}
+.abtn{border-radius:11px}
+.ad-av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.ad-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media (min-width:700px){.ad-stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ad-st{border-radius:18px;padding:14px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;animation:rise .5s var(--ease) both}
+.ad-st::after{content:"";position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;background:var(--c,var(--accent));opacity:.14}
+.ad-st .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;background:var(--c,var(--accent));box-shadow:0 6px 16px color-mix(in srgb,var(--c,var(--accent)) 40%,transparent)}
+.ad-st .n{font-size:28px;font-weight:800;line-height:1.1;margin-top:10px;font-variant-numeric:tabular-nums}
+.ad-st .l{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+/* chat global & umum */
+.gc-msgs{background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,var(--ink) 7%,transparent) 1.2px,transparent 1.6px);background-size:30px 30px}
+.gc-top{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--bg)),var(--bg))}
+.gc-form{border-radius:30px;box-shadow:0 12px 40px rgba(0,0,0,.18);transition:box-shadow .25s,border-color .25s}
+.gc-form:focus-within{box-shadow:0 14px 44px rgba(0,0,0,.24),0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+.gc-send{background:var(--grad);box-shadow:0 6px 18px var(--glow)}
+.gm{box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.cl-it,.st-row,.mu-it{border-radius:16px;margin:2px 8px;width:calc(100% - 16px)}
+.cl-it,.st-row,.mu-it,.ed-pr{animation:rise .4s var(--ease) both}
+.cl-it:nth-child(2),.st-row:nth-child(2),.mu-it:nth-child(2){animation-delay:.04s}.cl-it:nth-child(3),.st-row:nth-child(3),.mu-it:nth-child(3){animation-delay:.08s}.cl-it:nth-child(n+4),.st-row:nth-child(n+4),.mu-it:nth-child(n+4){animation-delay:.12s}
+.ov-top{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--bg)),var(--bg))}
+.ov-t{font-weight:800}
+/* profil */
+.pf-body{padding:0 0 40px}
+.pf-cover{height:150px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--v2))}
+.pf-cover i{position:absolute;border-radius:50%;background:rgba(255,255,255,.18);animation:floaty 9s ease-in-out infinite}
+.pf-cover i:nth-child(1){width:150px;height:150px;right:-30px;top:-44px}.pf-cover i:nth-child(2){width:96px;height:96px;left:22px;bottom:-32px;animation-delay:-3s}
+.pf-head{margin-top:-62px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;gap:4px;position:relative}
+.pf-avwrap{position:relative}
+.pf-ring{padding:4px;border-radius:50%;background:var(--grad);box-shadow:0 12px 32px var(--glow)}
+.pf-av{width:112px;height:112px;border-radius:50%;border:4px solid var(--bg);font-size:44px;display:grid;place-items:center}
+.pf-cam{position:absolute;right:0;bottom:4px;width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow)}
+.pf-head h2{font-size:24px;margin:10px 0 0;font-weight:800}
+.pf-handle{display:flex;align-items:center;gap:4px;color:var(--ink-3)}
+.pf-bio{color:var(--ink-2);max-width:28em;margin:6px 0 0;font-size:14.5px}
+.pf-actions{display:flex;gap:8px;margin-top:10px}
+.pf-del{color:#e5484d}
+.pf-card{margin:14px 16px 0;padding:4px 16px;border-radius:22px;background:var(--card);border:1px solid var(--line);animation:rise .5s var(--ease) both}
+.pf-card label{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+.pf-card label:last-child{border-bottom:0}
+.pf-card input,.pf-card textarea{display:block;width:100%;margin-top:6px;background:transparent;border:0;outline:none;color:var(--ink);font:inherit;font-size:16px;padding:0;resize:none}
+.pf-card input:disabled{color:var(--ink-3)}
+.pf-card small{display:block;margin-top:4px;color:var(--ink-3);font-size:12px}
+.pf-usage{display:flex;align-items:center;gap:16px;padding:16px}
+.pf-ring2{width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p,0)*1%),var(--line) 0);display:grid;place-items:center;position:relative;flex:none}
+.pf-ring2::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
+.pf-ring2 b{position:relative;font-size:16px}
+.pf-usage div b{display:block}.pf-usage span{color:var(--ink-3);font-size:13px}
+.pf-row{display:block;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+.pf-row:last-child{border-bottom:0}.pf-row.danger{color:#e5484d}
+.pf-save{background:var(--grad);color:#fff;border:0;font-weight:600;padding:8px 16px}
+.pc{position:fixed;inset:0;z-index:92;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px;animation:gcin .2s ease}
+.pc[hidden]{display:none}
+.pc-card{width:min(360px,100%);border-radius:28px;background:var(--card);border:1px solid var(--line);padding:26px 20px 20px;text-align:center;position:relative;animation:gcpop .25s var(--ease)}
+.pc-x{position:absolute;right:8px;top:8px}
+.pc-av{width:96px;height:96px;border-radius:50%;margin:0 auto;font-size:38px;display:grid;place-items:center;box-shadow:0 10px 28px var(--glow)}
+.pc-card h3{margin:12px 0 2px;font-size:21px}
+.pc-handle{display:flex;justify-content:center;align-items:center;gap:4px;color:var(--ink-3)}
+.pc-card p{color:var(--ink-2);margin:10px 0 4px;font-size:14.5px}
+.pc-card small{color:var(--ink-3)}
+.pc-actions{margin-top:14px}.pc-actions .btn{width:100%;background:var(--grad);color:#fff;border:0;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;padding:11px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;z-index:300;transition:opacity .3s,transform .3s var(--ease);pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3B58A"/><stop offset=".55" stop-color="#D97757"/><stop offset="1" stop-color="#B4532F"/></linearGradient></defs><symbol id="crown" viewBox="0 0 64 64"><path d="M10 46 L6 22 L21 32 L32 14 L43 32 L58 22 L54 46 Z" fill="url(#gold)" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/><rect x="9" y="49" width="46" height="8" rx="3" fill="url(#gold)"/><circle cx="6" cy="20" r="3.8" fill="url(#gold)"/><circle cx="32" cy="11.5" r="4.2" fill="url(#gold)"/><circle cx="58" cy="20" r="3.8" fill="url(#gold)"/><circle cx="20" cy="53" r="1.8" fill="#fff" opacity=".9"/><circle cx="32" cy="53" r="1.8" fill="#fff" opacity=".9"/><circle cx="44" cy="53" r="1.8" fill="#fff" opacity=".9"/><path d="M32 22 L36 32 L32 40 L28 32 Z" fill="#fff" opacity=".28"/></symbol></svg>
 
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="splash" class="splash" aria-hidden="true"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#crown" width="64" height="64"/></svg></div>
 <section id="login" class="login" hidden>
   <div class="lcard">
@@ -642,16 +802,18 @@ body:not(.authed) .app{display:none}
     <p class="lsub" data-i18n="loginSub">Masuk dengan email untuk mulai ngobrol.</p>
     <form id="emailForm" class="lform" novalidate>
       <label for="lEmail" data-i18n="emailLabel">Email</label>
-      <input id="lEmail" type="email" inputmode="email" autocomplete="email" data-i18n-ph="emailPh" placeholder="nama@email.com">
-      <input id="lUser" type="text" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" data-i18n-ph="userPh" placeholder="Username (wajib untuk akun baru)">
+      <div class="lfield"><span class="lico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><input id="lEmail" type="email" inputmode="email" autocomplete="email" data-i18n-ph="emailPh" placeholder="nama@gmail.com"></div>
+      <div class="lfield"><span class="lico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><input id="lUser" type="text" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" data-i18n-ph="userPh" placeholder="Username (wajib untuk akun baru)"></div>
       <button class="lbtn" id="lGo" type="submit" data-i18n="cont">Lanjutkan dengan email</button>
     </form>
     <form id="codeForm" class="lform" hidden novalidate>
       <p class="lmsg" id="codeMsg"></p>
-      <input id="lCode" type="password" autocomplete="current-password" placeholder="Kata sandi developer">
+      <div class="lfield"><span class="lico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><input id="lCode" type="password" autocomplete="current-password" placeholder="Kata sandi developer"></div>
       <button class="lbtn" id="lVerify" type="submit">Masuk</button>
       <div class="lrow"><button type="button" class="llink" id="lBack">Gunakan email lain</button></div>
     </form>
+    <div class="lfeat"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat AI</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/></svg>Grup &amp; Status</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Musik</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4"/></svg>Editor Kode</span></div>
+    <p class="lfoot">NEXERA 5.5 · NBS PROJECT</p>
     <p class="lerr" id="lErr" role="alert"></p>
   </div>
 </section>
@@ -682,7 +844,7 @@ body:not(.authed) .app{display:none}
     <nav class="list" id="list"></nav>
     <div class="side-foot">
       <button class="profile" id="profBtn" type="button" aria-haspopup="menu" aria-expanded="false">
-        <span class="avatar" id="avatar">N</span>
+        <span class="avring" id="avRing"><span class="avatar" id="avatar">N</span></span>
         <span class="who"><b id="whoName">NEXERA AI</b><small id="whoRole">NBS PROJECT</small></span>
       </button>
       <div class="pmenu" id="profMenu" role="menu" hidden></div>
@@ -732,6 +894,29 @@ body:not(.authed) .app{display:none}
       <iframe id="edFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups" title="Pratinjau"></iframe>
     </div>
   </section>
+<section class="ov pf" id="pf" hidden aria-label="Profil">
+  <header class="ov-top"><button class="icon-btn" id="pfBack" type="button" aria-label="Kembali"><span data-ico="chev"></span></button><b class="ov-t">Profil</b><button class="btn pf-save" id="pfSave" type="button">Simpan</button></header>
+  <div class="ov-body pf-body">
+    <div class="pf-cover"><i></i><i></i></div>
+    <div class="pf-head">
+      <div class="pf-avwrap"><div class="pf-ring"><div class="pf-av" id="pfAv"></div></div><button class="pf-cam" id="pfCam" type="button" aria-label="Ganti foto"><span data-ico="camera" data-s="18"></span></button></div>
+      <h2 id="pfHead"></h2>
+      <div class="pf-handle"><span id="pfHandle"></span><span id="pfVer"></span></div>
+      <p class="pf-bio" id="pfBioShow"></p>
+      <div class="pf-actions"><button class="btn" id="pfChange" type="button">Ganti foto</button><button class="btn pf-del" id="pfDelAv" type="button">Hapus foto</button></div>
+    </div>
+    <div class="pf-card">
+      <label>Nama tampilan<input id="pfName" maxlength="30" autocomplete="off" placeholder="Nama yang tampil di profil"></label>
+      <label>Username<input id="pfUser" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false"><small id="pfUserHint"></small></label>
+      <label>Bio<textarea id="pfBio" maxlength="100" rows="3" placeholder="Ceritakan sedikit tentang kamu"></textarea><small id="pfBioN">0/100</small></label>
+      <label>Email<input id="pfEmail" disabled></label>
+    </div>
+    <div class="pf-card pf-usage"><div class="pf-ring2" id="pfUsageRing"><b id="pfUsagePct">0%</b></div><div><b>Pemakaian token hari ini</b><span id="pfUsageTxt"></span></div></div>
+    <div class="pf-card"><button class="pf-row" id="pfOut" type="button">Keluar</button><button class="pf-row danger" id="pfDel" type="button">Hapus akun</button></div>
+  </div>
+  <input type="file" id="pfFile" accept="image/*" hidden>
+</section>
+<div class="pc" id="pc" hidden><div class="pc-card"><button class="icon-btn pc-x" id="pcX" type="button" aria-label="Tutup"><span data-ico="x"></span></button><div class="pc-av" id="pcAv"></div><h3 id="pcName"></h3><div class="pc-handle"><span id="pcHandle"></span><span id="pcVer"></span></div><p id="pcBio"></p><small id="pcSince"></small><div class="pc-actions"><button class="btn" id="pcDm" type="button">Kirim pesan</button></div></div></div>
   <section class="ov" id="cl" hidden aria-label="Obrolan">
     <header class="ov-top"><button class="icon-btn" id="clBack" type="button" aria-label="Kembali"><span data-ico="chev" data-s="22"></span></button><b class="ov-t">Obrolan</b><button class="icon-btn" id="clNew" type="button" aria-label="Baru"><span data-ico="plus" data-s="22"></span></button></header>
     <div class="ov-body" id="clList"></div>
@@ -872,7 +1057,7 @@ body:not(.authed) .app{display:none}
           </div>
           <div class="msel">
             <button class="mbtn" id="modelBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Pilih model" data-i18n-aria="pickModel">
-              <span id="modelName">NEXERA v1</span>
+              <span id="modelName">NEXERA 5.5 ( Ramah )</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div class="mmenu" id="modelMenu" role="listbox" hidden></div>
@@ -897,7 +1082,8 @@ body:not(.authed) .app{display:none}
 /* ===== Konfigurasi ===== */
 const CONFIG = {
   MODELS: [
-    {id: "qwen/qwen4-35b-a3b-uncensored", name: "NEXERA 5.3"},
+    {id: "inferaft/deepseek-v4.1-flash", name: "NEXERA 5.5 ( Ramah )"},
+    {id: "qwen/qwen4-35b-a3b-uncensored", name: "NEXERA 5.5 ( JAHAT )"},
     {id: "inferway/qwen3.8-27b-uncensored", name: "Qwen 3.8"}
   ],
   MAX_HISTORY: 24
@@ -1304,9 +1490,9 @@ function gcAdd(msgs){
     const same = !!gcPrev && gcPrev.name === m.name && (ts - gcPrev.ts) < 300000;
     const row = el("div", "gr" + (m.mine ? " me" : "") + (same ? " same" : "") + (anim ? " gr-anim" : "") + (m.pending ? " pending" : "")); row.dataset.id = m.id; row._m = m; row._reacts = []; if(ME && ME.username && m.kind === "text" && !m.mine && m.text.toLowerCase().indexOf("@" + ME.username.toLowerCase()) >= 0) row.classList.add("mn");
     const hue = gcHue(m.name || "?");
-    if(!m.mine){ const av = el("div", "gav", (m.name || "?").charAt(0).toUpperCase()); av.style.background = "hsl(" + hue + " 55% 46%)"; if(same) av.style.visibility = "hidden"; row.appendChild(av); }
+    if(!m.mine){ const av = avatarEl(m.name, m.av, "gav"); av.onclick = () => profileCard(m.name); if(same) av.style.visibility = "hidden"; row.appendChild(av); }
     const col = el("div", "gcol");
-    if(!m.mine && !same){ const n = el("div", "gn"); const nm = el("span", "gname", m.name); nm.style.color = "hsl(" + hue + " 65% 66%)"; n.appendChild(nm); if(m.ver) n.appendChild(vbadge()); if(m.dev) n.appendChild(el("span", "dev", "DEV")); col.appendChild(n); }
+    if(!m.mine && !same){ const n = el("div", "gn"); const nm = el("span", "gname", m.name); nm.style.color = "hsl(" + hue + " 65% 66%)"; nm.onclick = () => profileCard(m.name); n.appendChild(nm); if(m.ver) n.appendChild(vbadge()); if(m.dev) n.appendChild(el("span", "dev", "DEV")); col.appendChild(n); }
     const bub = el("div", "gm" + (m.kind === "sticker" ? " stk" : ""));
     if(m.reply){
       const q = el("div", "gq"); q.appendChild(el("b", "", m.reply.name)); q.appendChild(el("span", "", m.reply.text));
@@ -1555,7 +1741,9 @@ const EDICO = {
   more: '<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', up: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
   refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>',
-  chev: '<path d="M15 18l-6-6 6-6"/>', up2: '<path d="M18 15l-6-6-6 6"/>', down2: '<path d="M6 9l6 6 6-6"/>', code: '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>'
+  chev: '<path d="M15 18l-6-6 6-6"/>', up2: '<path d="M18 15l-6-6-6 6"/>', down2: '<path d="M6 9l6 6 6-6"/>', code: '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>', music: '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>', status: '<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3.5"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2A6.5 6.5 0 0 1 21.5 20"/>', pulse: '<path d="M3 12h4l3-8 4 16 3-8h4"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>', bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', camera: '<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'
 };
 const edIco = (n, s) => '<svg width="' + (s || 20) + '" height="' + (s || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + EDICO[n] + "</svg>";
 const ED = {did: null, pid: null, name: "", files: {}, open: [], cur: null, dirty: new Set(), timer: null, lines: 0, pro: false, url: null, fs: Number(store.get("nexera_edfs", 13)) || 13, cw: 8, mark: null};
@@ -1948,10 +2136,10 @@ window.addEventListener("pagehide", () => { if(ED.pid && ED.dirty.size) edSaveNo
 /* ===== Obrolan (grup & pribadi) ===== */
 let clGlobalN = 0, clRoomsN = 0;
 const clTime = d => { const x = new Date(d), n = new Date(); return x.toDateString() === n.toDateString() ? x.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) : x.toLocaleDateString(undefined, {day: "numeric", month: "short"}); };
-const clAv = (name, kind) => {
+const clAv = (name, kind, av) => {
   const a = el("div", "cl-av");
   if(kind === "global"){ a.innerHTML = edIco("code", 1) && '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'; a.style.background = "linear-gradient(135deg,var(--accent),var(--accent-2))"; }
-  else { a.textContent = (name || "?").replace(/^@/, "").charAt(0).toUpperCase(); a.style.background = "hsl(" + gcHue(name || "?") + " 55% 46%)"; }
+  else paintAv(a, name, av);
   return a;
 };
 function clSheet(items){
@@ -1979,7 +2167,7 @@ function clRender(items){
     b.onclick = fn; L.appendChild(b);
   };
   mk("Chat Global", "Obrolan terbuka untuk semua pengguna", clGlobalN, clAv("", "global"), () => { clClose(); gcOpenView(null); });
-  items.forEach(x => mk(x.kind === "dm" ? "@" + x.name : x.name, x.last || (x.kind === "group" ? x.n + " anggota" : "Obrolan pribadi"), x.unread, clAv(x.name, x.kind), () => { clClose(); gcOpenView({id: x.id, kind: x.kind, name: x.name, role: x.role, members: null}); }, x.last ? clTime(x.t) : ""));
+  items.forEach(x => mk(x.kind === "dm" ? "@" + x.name : x.name, x.last || (x.kind === "group" ? x.n + " anggota" : "Obrolan pribadi"), x.unread, clAv(x.name, x.kind, x.av), () => { clClose(); gcOpenView({id: x.id, kind: x.kind, name: x.name, role: x.role, members: null}); }, x.last ? clTime(x.t) : ""));
   if(!items.length) L.appendChild(el("p", "ed-hint", "Belum ada grup atau pesan pribadi. Ketuk + untuk memulai."));
 }
 async function clNewGroup(){
@@ -2048,7 +2236,7 @@ async function stLoad(){
     if(r.status === 401){ stClose(); showLogin(true); return; }
     if(!r.ok || !j) return;
     const map = new Map();
-    j.items.slice().reverse().forEach(s => { let g = map.get(s.uid); if(!g){ g = {uid: s.uid, name: s.name, ver: s.ver, mine: s.mine, items: []}; map.set(s.uid, g); } g.items.push(s); });
+    j.items.slice().reverse().forEach(s => { let g = map.get(s.uid); if(!g){ g = {uid: s.uid, name: s.name, av: s.av, ver: s.ver, mine: s.mine, items: []}; map.set(s.uid, g); } g.items.push(s); });
     const all = [...map.values()]; all.forEach(g => { g.unseen = g.items.some(x => !x.seen); g.last = g.items[g.items.length - 1].t; });
     stMine = all.find(g => g.mine) || null; stGroups = all.filter(g => !g.mine).sort((a, b) => (b.unseen - a.unseen) || (new Date(b.last) - new Date(a.last)));
     stRender();
@@ -2056,7 +2244,7 @@ async function stLoad(){
 }
 function stAv(g, size){
   const a = el("div", "st-av" + (g.unseen || g.mine ? " new" : ""));
-  const i = el("div", "st-avi", (g.name || "?").charAt(0).toUpperCase()); i.style.background = "hsl(" + gcHue(g.name || "?") + " 55% 46%)"; a.appendChild(i); return a;
+  const i = avatarEl(g.name, g.av, "st-avi"); a.appendChild(i); return a;
 }
 function stRender(){
   const L = $("stList"); L.innerHTML = "";
@@ -2079,7 +2267,7 @@ function stShow(){
   cancelAnimationFrame(stRaf);
   const {g, i} = stCur, s = g.items[i]; if(!s){ stViewClose(); stLoad(); return; }
   const bars = $("stvBars"); bars.innerHTML = ""; g.items.forEach((x, k) => { const b = el("div", "stv-bar"); const f = el("i"); f.style.width = k < i ? "100%" : "0"; b.appendChild(f); bars.appendChild(b); });
-  $("stvName").textContent = g.name + " · " + clTime(s.t); $("stvAv").textContent = (g.name || "?").charAt(0).toUpperCase(); $("stvAv").style.background = "hsl(" + gcHue(g.name || "?") + " 55% 46%)";
+  $("stvName").textContent = g.name + " · " + clTime(s.t); paintAv($("stvAv"), g.name, g.av);
   const c = $("stvBody"); c.innerHTML = ""; c.style.background = s.kind === "text" ? s.bg : "#000";
   if(s.kind === "text"){ const t0 = el("div", "stv-text"); t0.textContent = s.text; c.appendChild(t0); }
   else { const im = document.createElement("img"); im.src = s.media; im.alt = "status"; c.appendChild(im); if(s.text){ const cp = el("div", "stv-cap"); cp.textContent = s.text; c.appendChild(cp); } }
@@ -2189,6 +2377,127 @@ function socialInit(){
   document.querySelectorAll("#cl [data-ico], #st [data-ico], #mu [data-ico], #stv [data-ico], #stc [data-ico]").forEach(n => { n.innerHTML = edIco(n.dataset.ico, Number(n.dataset.s) || 22); });
 }
 socialInit();
+
+/* ===== v5.5: efek, avatar, profil ===== */
+const baseModelName = "NEXERA 5.5";
+function rippleOn(b, e){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  if(getComputedStyle(b).position === "static") b.style.position = "relative";
+  let w = b.querySelector(":scope > .rip-wrap");
+  if(!w){ w = document.createElement("span"); w.className = "rip-wrap"; b.appendChild(w); }
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+  const x = (e.clientX || (r.left + r.width / 2)) - r.left - d / 2, y = (e.clientY || (r.top + r.height / 2)) - r.top - d / 2;
+  const s = document.createElement("span"); s.className = "rip"; s.style.cssText = "width:" + d + "px;height:" + d + "px;left:" + x + "px;top:" + y + "px";
+  w.appendChild(s); setTimeout(() => s.remove(), 700);
+}
+document.addEventListener("pointerdown", e => {
+  const b = e.target && e.target.closest ? e.target.closest("button,.item,.chip,.tile,.cl-it,.st-row,.mu-it,.profile") : null;
+  if(!b || b.disabled || b.classList.contains("stv-zone") || b.closest(".ed-keys")) return;
+  rippleOn(b, e);
+}, {passive: true});
+function countUp(node, to, ms){
+  const t0 = performance.now(), dur = ms || 900;
+  const f = now => { const p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 3); node.textContent = fmtN(Math.round(to * k)); if(p < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+function setRing(node, pct){
+  const target = Math.max(0, Math.min(100, pct || 0)), from = Number(node.dataset.p || 0), t0 = performance.now();
+  const f = now => { const p = Math.min(1, (now - t0) / 800), k = 1 - Math.pow(1 - p, 3), v = from + (target - from) * k; node.style.setProperty("--p", v.toFixed(1)); node.dataset.p = String(v); if(p < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+function toast(msg){
+  const t0 = document.createElement("div"); t0.className = "toast"; t0.textContent = msg; document.body.appendChild(t0);
+  requestAnimationFrame(() => t0.classList.add("on")); setTimeout(() => { t0.classList.remove("on"); setTimeout(() => t0.remove(), 350); }, 2300);
+}
+function paintAv(node, name, av){
+  node.classList.add("avt"); node.textContent = String(name || "?").replace(/^@/, "").charAt(0).toUpperCase(); node.style.background = "hsl(" + gcHue(String(name || "?")) + " 55% 46%)";
+  if(av){ const im = document.createElement("img"); im.alt = ""; im.decoding = "async"; im.src = "/api/avatar/" + encodeURIComponent(String(name).replace(/^@/, "")) + "?v=" + av; im.onerror = () => im.remove(); node.appendChild(im); }
+  return node;
+}
+function avatarEl(name, av, cls){ const d = document.createElement("div"); d.className = cls || ""; return paintAv(d, name, av); }
+function renderProfile(){
+  if(!ME) return;
+  paintAv($("avatar"), ME.username || ME.email, ME.av);
+  $("whoName").textContent = ME.dname || ME.username || ME.email; if(ME.verified) $("whoName").appendChild(vbadge());
+  $("whoRole").textContent = ME.role === "owner" ? "Developer · NBS PROJECT" : (ME.username ? "@" + ME.username : "NBS PROJECT");
+  const lim = Number(ME.limit) > 0 ? Number(ME.limit) : 0; setRing($("avRing"), lim ? (ME.used || 0) / lim * 100 : 0);
+}
+/* halaman profil */
+function pfFill(){
+  paintAv($("pfAv"), ME.username || ME.email, ME.av);
+  $("pfName").value = ME.dname || ""; $("pfUser").value = ME.username || ""; $("pfBio").value = ME.bio || ""; $("pfBioN").textContent = $("pfBio").value.length + "/100"; $("pfEmail").value = ME.email;
+  $("pfHead").textContent = ME.dname || ME.username || "Pengguna"; $("pfHandle").textContent = "@" + (ME.username || "-");
+  $("pfVer").innerHTML = ""; if(ME.verified) $("pfVer").appendChild(vbadge());
+  $("pfBioShow").textContent = ME.bio || ""; $("pfBioShow").hidden = !ME.bio;
+  $("pfDelAv").hidden = !ME.av; $("pfDel").hidden = ME.role === "owner";
+  const wait = Number(ME.renameIn) || 0; $("pfUser").disabled = wait > 0 || !ME.username;
+  $("pfUserHint").textContent = wait > 0 ? "Username bisa diganti lagi dalam " + wait + " hari." : "Username bisa diganti setiap 30 hari.";
+  const lim = Number(ME.limit) > 0 ? Number(ME.limit) : 0, used = Number(ME.used) || 0, pct = lim ? Math.min(100, used / lim * 100) : 0;
+  setRing($("pfUsageRing"), pct); $("pfUsagePct").textContent = lim ? Math.round(pct) + "%" : "∞";
+  $("pfUsageTxt").textContent = lim ? fmtN(used) + " / " + fmtN(lim) + " token" : fmtN(used) + " token (tanpa batas)";
+}
+function openProfile(){ $("pf").hidden = false; closeSide(); pfFill(); const b = $("pf").querySelector(".pf-body"); if(b) b.scrollTop = 0; }
+async function pfSave(){
+  const body = {dname: $("pfName").value, bio: $("pfBio").value};
+  if(!$("pfUser").disabled && $("pfUser").value.trim() !== (ME.username || "")) body.username = $("pfUser").value.trim();
+  $("pfSave").disabled = true;
+  try{
+    const {r, j} = await api("profile/update", {method: "POST", body: JSON.stringify(body)});
+    if(!r.ok) throw new Error((j && j.error && j.error.message) || ("HTTP " + r.status));
+    await refreshMe(); pfFill(); toast("Profil disimpan");
+  }catch(e){ alert(e.message); } finally{ $("pfSave").disabled = false; }
+}
+function pfCrop(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { URL.revokeObjectURL(u); const s = Math.min(img.width, img.height), c = document.createElement("canvas"); c.width = c.height = 256; c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 256, 256); res(c.toDataURL("image/jpeg", 0.82).split(",")[1]); };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("img")); }; img.src = u;
+  });
+}
+async function profileCard(name){
+  if(!name) return;
+  try{
+    const {r, j} = await api("profile/view?u=" + encodeURIComponent(name)); if(!r.ok || !j) return;
+    paintAv($("pcAv"), j.username, j.av); $("pcName").textContent = j.dname || j.username; $("pcHandle").textContent = "@" + j.username;
+    $("pcVer").innerHTML = ""; if(j.ver) $("pcVer").appendChild(vbadge());
+    $("pcBio").textContent = j.bio || ""; $("pcBio").hidden = !j.bio; $("pcSince").textContent = "Bergabung " + new Date(j.since).toLocaleDateString(undefined, {month: "long", year: "numeric"});
+    const self = ME && ME.username && j.username.toLowerCase() === ME.username.toLowerCase(); $("pcDm").hidden = !!self;
+    $("pcDm").onclick = () => { $("pc").hidden = true; gcClose(); clNewDm(j.username); };
+    $("pc").hidden = false;
+  }catch(e){}
+}
+function adStats(users){
+  const wrap = el("div", "ad-stats"), now = Date.now();
+  const act = users.filter(u => u.last_active_at && now - new Date(u.last_active_at).getTime() < 864e5).length;
+  const data = [["Total akun", users.length, "#6366f1", "users"], ["Aktif 24 jam", act, "#16a34a", "pulse"], ["Verified", users.filter(u => u.verified).length, "#0ea5e9", "check"], ["Diblokir", users.filter(u => u.banned).length, "#e5484d", "ban"], ["Token hari ini", users.reduce((s, u) => s + (Number(u.used_today) || 0), 0), "#f59e0b", "bolt"]];
+  data.forEach(([l, n, c, ico], i) => {
+    const d = el("div", "ad-st"); d.style.setProperty("--c", c); d.style.animationDelay = (i * 60) + "ms";
+    const ic = el("div", "ic"); ic.innerHTML = edIco(ico, 18); d.appendChild(ic);
+    const nn = el("div", "n", "0"); d.appendChild(nn); d.appendChild(el("div", "l", l)); wrap.appendChild(d); setTimeout(() => countUp(nn, n), 140 + i * 70);
+  });
+  return wrap;
+}
+function v55Init(){
+  $("pfBack").onclick = () => { $("pf").hidden = true; }; $("pfSave").onclick = pfSave;
+  $("pfCam").onclick = $("pfChange").onclick = () => $("pfFile").click();
+  $("pfFile").onchange = async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ""; if(!f) return;
+    if(!/^image\//.test(f.type)){ alert("Pilih file gambar."); return; }
+    try{
+      const data = await pfCrop(f), {r, j} = await api("profile/avatar", {method: "POST", body: JSON.stringify({data})});
+      if(!r.ok) throw new Error((j && j.error && j.error.message) || ("HTTP " + r.status));
+      await refreshMe(); pfFill(); toast("Foto diperbarui");
+    }catch(err){ alert(err.message === "img" ? "Gambar tidak bisa dipakai." : err.message); }
+  };
+  $("pfDelAv").onclick = async () => { if(!confirm("Hapus foto profil?")) return; try{ await api("profile/avatar-remove", {method: "POST", body: "{}"}); await refreshMe(); pfFill(); toast("Foto dihapus"); }catch(e){} };
+  $("pfBio").addEventListener("input", () => { $("pfBioN").textContent = $("pfBio").value.length + "/100"; });
+  $("pfOut").onclick = () => { $("pf").hidden = true; logout(); };
+  $("pfDel").onclick = () => { $("pf").hidden = true; deleteAccount(); };
+  $("pcX").onclick = () => { $("pc").hidden = true; }; $("pc").onclick = e => { if(e.target.id === "pc") $("pc").hidden = true; };
+  document.querySelectorAll("#pf [data-ico]").forEach(n => { n.innerHTML = edIco(n.dataset.ico, Number(n.dataset.s) || 22); });
+  document.querySelectorAll("#pc [data-ico]").forEach(n => { n.innerHTML = edIco(n.dataset.ico, Number(n.dataset.s) || 22); });
+}
+v55Init();
 
 /* ===== Tema terang/gelap ===== */
 function curTheme(){ return document.documentElement.dataset.theme === "dark" ? "dark" : "light"; }
@@ -2369,9 +2678,13 @@ function renderMsgs(){
   if(!c || !c.messages.length){
     const h = document.createElement("section");
     h.className = "hero";
-    h.innerHTML = '<h1>' + LOGO + '<span></span></h1><div class="chips"></div>';
+    h.innerHTML = '<h1>' + LOGO + '<span></span></h1><p class="hsub"></p><div class="chips"></div><div class="tiles"></div>';
     h.querySelector("h1 span").textContent = t(greetKey());
-    (curModel().kind === "norm" ? SUGGEST() : []).forEach(t => { const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = t; b.onclick = () => send(t); h.querySelector(".chips").appendChild(b); });
+    h.querySelector(".hsub").textContent = "Asisten AI NBS PROJECT: tanya apa saja, ngobrol bareng teman, bagikan status, putar musik, sampai bikin dan deploy situs.";
+    SUGGEST().forEach(t => { const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = t; b.onclick = () => send(t); h.querySelector(".chips").appendChild(b); });
+    [["Obrolan", "Grup & pesan pribadi", "chat", () => clOpen()], ["Status", "Bagikan momen 24 jam", "status", () => stOpen()], ["Musik", "Cari & putar lagu", "music", () => muOpen()], ["Editor Kode", "Bikin & deploy situs", "code", () => edOpen()]].forEach(([n, s, ic, fn]) => {
+      const b = document.createElement("button"); b.className = "tile"; b.type = "button"; b.innerHTML = '<span class="ti">' + edIco(ic, 20) + '</span><span><b></b><small></small></span>'; b.querySelector("b").textContent = n; b.querySelector("small").textContent = s; b.onclick = fn; h.querySelector(".tiles").appendChild(b);
+    });
     wrap.appendChild(h);
   } else c.messages.forEach((m, i) => wrap.appendChild(msgEl(m, i === c.messages.length - 1)));
   scroller.scrollTop = scroller.scrollHeight;
@@ -2823,12 +3136,6 @@ $("codeForm").onsubmit = async e => {
 };
 $("lBack").onclick = stepEmail;
 
-function renderProfile(){
-  if(!ME) return;
-  $("avatar").textContent = ME.email[0].toUpperCase();
-  $("whoName").textContent = ME.email; if(ME.verified) $("whoName").appendChild(vbadge());
-  $("whoRole").textContent = ME.role === "owner" ? "Owner · NBS PROJECT" : "NBS PROJECT";
-}
 async function refreshMe(){
   try{
     const {r, j} = await api("me");
@@ -2878,6 +3185,7 @@ function renderProfMenu(){
   m.appendChild(el("div", "pinfo", t("usage") + ": " + fmtN(ME.used) + " / " + fmtN(ME.limit)));
   const add = (label, fn) => { const b = el("button", "", label); b.type = "button"; b.setAttribute("role", "menuitem"); b.onclick = () => { closeMenus(); fn(); }; m.appendChild(b); };
   if(ME.role === "owner") add(t("adminPanel"), openAdmin);
+  add("Profil saya", openProfile);
   add(t("logout"), logout);
   if(ME.role !== "owner") add(t("delAcc"), deleteAccount);
 }
@@ -2912,10 +3220,11 @@ async function tabUsers(body, q){
   const s = el("input", "asearch"); s.type = "search"; s.placeholder = "Cari email…"; s.value = q || "";
   s.onchange = () => tabUsers(body, s.value).catch(e => alert(e.message));
   body.appendChild(s);
+  if(!q){ body.insertBefore(adStats(j.users), s); }
   const reload = () => tabUsers(body, s.value);
   j.users.forEach(u => {
     const c = el("div", "acard"), top = el("div", "arow");
-    top.appendChild(el("b", "", u.email));
+    top.appendChild(avatarEl(u.username || u.email, u.av, "ad-av")); top.appendChild(el("b", "", u.email));
     if(u.role === "owner") top.appendChild(el("span", "atag", "OWNER"));
     if(u.banned) top.appendChild(el("span", "atag red", "BANNED"));
     if(u.sus) top.appendChild(el("span", "atag red", "MENCURIGAKAN"));
