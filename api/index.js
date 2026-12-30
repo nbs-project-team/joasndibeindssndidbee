@@ -2,9 +2,12 @@ import { neon } from '@neondatabase/serverless';
 import { waitUntil } from '@vercel/functions';
 
 const MODELS = [
+  'inferaft/deepseek-v4.1-flash',
   'qwen/qwen4-35b-a3b-uncensored',
   'inferway/qwen3.8-27b-uncensored',
 ];
+const avOf = (v) => (Number(v) > 0 ? Number(v) : null);
+const RAMAH_NOTE = ' Gunakan gaya bicara yang ramah, hangat, sopan, dan membantu.';
 const IMG_SIZES = ['1024x1024', '1024x768', '768x1024', '1280x720', '720x1280'];
 const IMAGE_COST = 2000; // 1 gambar dihitung setara 2000 token
 const OWNER_ID = 1; // hanya akun ID-1 yang bisa membuat developer baru
@@ -95,7 +98,7 @@ const flag = (sql, uid, why, ip) => log(sql, uid, 'flag', why, ip);
 const bg = (ctx, q) => ctx.waitUntil(Promise.resolve(q).catch((e) => console.error(e)));
 
 async function loadMe(sql, uid) {
-  const r = await sql`SELECT u.id, u.email, u.phone, u.role, u.banned, u.ban_reason, u.token_limit, u.device_id, u.gmuted, u.verified, u.username,
+  const r = await sql`SELECT u.id, u.email, u.phone, u.role, u.banned, u.ban_reason, u.token_limit, u.device_id, u.gmuted, u.verified, u.username, u.dname, u.bio, u.avatar_v, u.username_changed_at,
       COALESCE((SELECT tokens FROM usage_daily WHERE user_id = u.id AND day = (now() AT TIME ZONE 'Asia/Jakarta')::date), 0) AS used,
       (SELECT value FROM settings WHERE key = 'default_daily_tokens') AS def
     FROM users u WHERE u.id = ${uid}`;
@@ -103,14 +106,14 @@ async function loadMe(sql, uid) {
   const u = r[0];
   const custom = u.token_limit == null ? null : Number(u.token_limit);
   return {
-    id: Number(u.id), email: u.email, phone: u.phone, device_id: u.device_id, gmuted: u.gmuted, verified: u.verified, username: u.username, role: u.role, banned: u.banned, ban_reason: u.ban_reason,
+    id: Number(u.id), email: u.email, phone: u.phone, device_id: u.device_id, gmuted: u.gmuted, verified: u.verified, username: u.username, dname: u.dname, bio: u.bio, avatar_v: u.avatar_v, username_changed_at: u.username_changed_at, role: u.role, banned: u.banned, ban_reason: u.ban_reason,
     used: Number(u.used), custom,
     limit: custom != null ? custom : u.role === 'owner' ? null : Number(u.def || 100000),
   };
 }
 const DEVICE_RE = /^[A-Za-z0-9-]{16,64}$/;
 const deviceOf = (request) => { const d = request.headers.get('x-device') || ''; return DEVICE_RE.test(d) ? d : null; };
-const pub = (m) => ({ id: m.id, email: m.email, username: m.username, verified: !!m.verified, role: m.role, used: m.used, limit: m.limit });
+const pub = (m) => ({ id: m.id, email: m.email, username: m.username, dname: m.dname, bio: m.bio, av: avOf(m.avatar_v), renameIn: m.username_changed_at ? Math.max(0, Math.ceil(30 - (Date.now() - new Date(m.username_changed_at).getTime()) / 864e5)) : 0, verified: !!m.verified, role: m.role, used: m.used, limit: m.limit });
 
 /* ---------- login: email saja; akun owner wajib kata sandi (env OWNER_PASSWORD) ---------- */
 async function authLogin(ctx, sql, body, ip) {
@@ -193,6 +196,10 @@ function cleanMessages(arr) {
 }
 const textOf = (m) => (typeof m.content === 'string' ? m.content : m.content.map((p) => (p.type === 'text' ? p.text : '[gambar]')).join('\n'));
 const upstreamBase = (env) => env.INFERWAY_BASE_URL || 'https://api.inferway.ai/v1';
+function upstreamFor(env, model) {
+  if (model.startsWith('inferaft/')) return { base: env.INFERAFT_BASE_URL || 'https://inferaft.com/v1', key: env.INFERAFT_API_KEY, model: model.slice(9), name: 'Inferaft', keyVar: 'INFERAFT_API_KEY', ramah: true };
+  return { base: upstreamBase(env), key: env.INFERWAY_API_KEY, model, name: 'Inferway', keyVar: 'INFERWAY_API_KEY', ramah: false };
+}
 const upstreamStatus = (s) => (s === 401 || s === 403 ? 502 : s);
 
 async function addUsage(sql, uid, tokens) {
@@ -217,20 +224,23 @@ async function chat(ctx, sql, me, body, ip) {
   const lastUser = msgs[msgs.length - 1];
   const userText = textOf(lastUser).slice(0, 20000);
 
-  const up = await fetch(`${upstreamBase(env)}/chat/completions`, {
+  const U = upstreamFor(env, body.model);
+  if (!U.key) return fail(500, 'config', `Server belum dikonfigurasi (${U.keyVar}).`);
+  const up = await fetch(`${U.base}/chat/completions`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.INFERWAY_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${U.key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: body.model,
+      model: U.model,
       stream: true,
-      messages: [{ role: 'system', content: `${SYSTEM} Reply in ${lang} by default, unless the user writes in or asks for another language.` }, ...msgs],
+      stream_options: { include_usage: true },
+      messages: [{ role: 'system', content: `${SYSTEM}${U.ramah ? RAMAH_NOTE : ''} Reply in ${lang} by default, unless the user writes in or asks for another language.` }, ...msgs],
     }),
   });
   if (!up.ok) {
     const t = (await up.text()).slice(0, 300);
     console.error('upstream', up.status, t);
     const auth = up.status === 401 || up.status === 403;
-    return fail(upstreamStatus(up.status), 'upstream', auth ? 'Server menolak API key Inferway. Periksa INFERWAY_API_KEY.' : t || `Layanan AI error (${up.status}).`);
+    return fail(upstreamStatus(up.status), 'upstream', auth ? `Server menolak API key ${U.name}. Periksa ${U.keyVar}.` : t || `Layanan AI error (${up.status}).`);
   }
 
   let done = false, acc = '', usage = null, buf = '';
@@ -398,7 +408,7 @@ async function roomPurge(sql, env, rid) {
 }
 const mapMsg = (m, me, env, dev) => ({
   id: Number(m.id), name: gcName(m), dev: m.role === 'owner', mine: Number(m.user_id) === me.id,
-  ver: !!m.verified, kind: m.kind, text: m.kind === 'voice' || m.kind === 'image' ? '' : m.content, edited: !!m.edited_at,
+  ver: !!m.verified, av: avOf(m.avatar_v), kind: m.kind, text: m.kind === 'voice' || m.kind === 'image' ? '' : m.content, edited: !!m.edited_at,
   reply: m.reply_to ? { id: Number(m.reply_to), name: m.reply_name, text: m.reply_text } : null,
   media: m.media_id ? (m.media_path && sbOn(env) ? sbPublic(env, m.media_path) : '/api/global/media/' + m.media_id) : null, t: m.created_at,
   ...(dev ? { uid: Number(m.user_id), muted: !!m.gmuted } : {}),
@@ -461,7 +471,7 @@ async function admin(ctx, sql, me, req, path, url, ip) {
   const scrub = (s) => (s && ownerMail && typeof s === 'string' ? s.split(ownerMail).join('[disembunyikan]') : s);
   if (route === 'GET admin/users') {
     const qq = clean(q.get('q')).slice(0, 100);
-    const rows = await sql`SELECT u.id, u.email, u.phone, u.role, u.banned, u.gmuted, u.verified, u.ban_reason, u.token_limit, u.created_at, u.last_active_at, u.username,
+    const rows = await sql`SELECT u.id, u.email, u.phone, u.role, u.banned, u.gmuted, u.verified, u.ban_reason, u.token_limit, u.created_at, u.last_active_at, u.username, u.avatar_v,
         (SELECT COUNT(*)::int FROM activity a WHERE a.user_id = u.id AND a.action IN ('flag','owner_fail') AND a.created_at > now() - interval '7 days') AS flags,
         (SELECT COUNT(DISTINCT a.ip)::int FROM activity a WHERE a.user_id = u.id AND a.ip IS NOT NULL AND a.created_at > now() - interval '24 hours') AS ips,
         COALESCE(d.tokens, 0) AS used_today, COALESCE(t.total, 0) AS used_total, COALESCE(t.reqs, 0) AS reqs,
@@ -473,7 +483,7 @@ async function admin(ctx, sql, me, req, path, url, ip) {
       ORDER BY u.id LIMIT 200`;
     return json({
       users: rows.filter((u) => !(hideOwn && qq && Number(u.id) === OWNER_ID)).map((u) => ({
-        id: Number(u.id), email: hideOwn && Number(u.id) === OWNER_ID ? 'ID-1 (disembunyikan)' : u.email, phone: hideOwn && Number(u.id) === OWNER_ID ? null : u.phone, role: u.role, banned: u.banned, gmuted: u.gmuted, verified: !!u.verified, ban_reason: u.ban_reason, username: u.username,
+        id: Number(u.id), email: hideOwn && Number(u.id) === OWNER_ID ? 'ID-1 (disembunyikan)' : u.email, phone: hideOwn && Number(u.id) === OWNER_ID ? null : u.phone, role: u.role, banned: u.banned, gmuted: u.gmuted, verified: !!u.verified, av: avOf(u.avatar_v), ban_reason: u.ban_reason, username: u.username,
         flags: Number(u.flags || 0), ips: Number(u.ips || 0), sus: Number(u.flags || 0) >= 3 || Number(u.ips || 0) >= 4,
         custom: u.token_limit == null ? null : Number(u.token_limit),
         limit: u.token_limit != null ? Number(u.token_limit) : u.role === 'owner' ? null : Number(u.def || 100000),
@@ -672,8 +682,8 @@ async function handle(ctx) {
       const [open, rows, alive, edits, onl, rps] = await Promise.all([
         gcIsOpen(sql),
         after
-          ? sql`SELECT m.id, m.user_id, m.kind, m.content, m.media_id, m.reply_to, m.reply_name, m.reply_text, m.edited_at, m.created_at, u.email, u.username, u.role, u.gmuted, u.verified, gm.path AS media_path FROM global_messages m JOIN users u ON u.id = m.user_id LEFT JOIN global_media gm ON gm.id = m.media_id WHERE m.room_id IS NULL AND m.id > ${after} ORDER BY m.id LIMIT 100`
-          : sql`SELECT * FROM (SELECT m.id, m.user_id, m.kind, m.content, m.media_id, m.reply_to, m.reply_name, m.reply_text, m.edited_at, m.created_at, u.email, u.username, u.role, u.gmuted, u.verified, gm.path AS media_path FROM global_messages m JOIN users u ON u.id = m.user_id LEFT JOIN global_media gm ON gm.id = m.media_id WHERE m.room_id IS NULL ORDER BY m.id DESC LIMIT 50) x ORDER BY id`,
+          ? sql`SELECT m.id, m.user_id, m.kind, m.content, m.media_id, m.reply_to, m.reply_name, m.reply_text, m.edited_at, m.created_at, u.email, u.username, u.role, u.gmuted, u.verified, u.avatar_v, gm.path AS media_path FROM global_messages m JOIN users u ON u.id = m.user_id LEFT JOIN global_media gm ON gm.id = m.media_id WHERE m.room_id IS NULL AND m.id > ${after} ORDER BY m.id LIMIT 100`
+          : sql`SELECT * FROM (SELECT m.id, m.user_id, m.kind, m.content, m.media_id, m.reply_to, m.reply_name, m.reply_text, m.edited_at, m.created_at, u.email, u.username, u.role, u.gmuted, u.verified, u.avatar_v, gm.path AS media_path FROM global_messages m JOIN users u ON u.id = m.user_id LEFT JOIN global_media gm ON gm.id = m.media_id WHERE m.room_id IS NULL ORDER BY m.id DESC LIMIT 50) x ORDER BY id`,
         after && low ? sql`SELECT id FROM global_messages WHERE room_id IS NULL AND id >= ${low} AND id <= ${after} ORDER BY id LIMIT 300` : Promise.resolve(null),
         after && low ? sql`SELECT id, content FROM global_messages WHERE room_id IS NULL AND id >= ${low} AND id <= ${after} AND edited_at > now() - interval '40 seconds' LIMIT 50` : Promise.resolve(null),
         sql`SELECT u.username, COUNT(*) OVER() AS n FROM global_presence p JOIN users u ON u.id = p.user_id WHERE p.seen > now() - interval '60 seconds' AND u.username IS NOT NULL ORDER BY p.seen DESC LIMIT 30`,
@@ -691,7 +701,7 @@ async function handle(ctx) {
         edits: edits ? edits.map((x) => ({ id: Number(x.id), text: x.content })) : [],
         messages: rows.map((m) => ({
           id: Number(m.id), name: gcName(m), dev: m.role === 'owner', mine: Number(m.user_id) === me.id,
-          ver: !!m.verified, kind: m.kind, text: m.kind === 'voice' || m.kind === 'image' ? '' : m.content, edited: !!m.edited_at,
+          ver: !!m.verified, av: avOf(m.avatar_v), kind: m.kind, text: m.kind === 'voice' || m.kind === 'image' ? '' : m.content, edited: !!m.edited_at,
           reply: m.reply_to ? { id: Number(m.reply_to), name: m.reply_name, text: m.reply_text } : null,
           media: m.media_id ? (m.media_path && sbOn(env) ? sbPublic(env, m.media_path) : '/api/global/media/' + m.media_id) : null, t: m.created_at,
           ...(isDev ? { uid: Number(m.user_id), muted: !!m.gmuted } : {}),
@@ -1000,6 +1010,60 @@ async function handle(ctx) {
       }
       return fail(404, 'notfound', 'Endpoint tidak ditemukan.');
     }
+    const am = path.match(/^avatar\/([A-Za-z0-9_]{3,20})$/);
+    if (am && method === 'GET') {
+      const r = (await sql`SELECT avatar_b64 FROM users WHERE lower(username) = ${am[1].toLowerCase()} AND avatar_b64 IS NOT NULL`)[0];
+      if (!r) return fail(404, 'notfound', 'Tidak ada foto.');
+      const mime = r.avatar_b64.startsWith('iVBOR') ? 'image/png' : r.avatar_b64.startsWith('UklGR') ? 'image/webp' : 'image/jpeg';
+      return new Response(Buffer.from(r.avatar_b64, 'base64'), { status: 200, headers: { 'Content-Type': mime, 'Cache-Control': 'private, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' } });
+    }
+    if (path === 'profile/view' && method === 'GET') {
+      const n = clean(url.searchParams.get('u')).replace(/^@/, '').trim().toLowerCase();
+      const u = n ? (await sql`SELECT username, dname, bio, verified, role, avatar_v, created_at FROM users WHERE lower(username) = ${n}`)[0] : null;
+      if (!u) return fail(404, 'nouser', 'Pengguna tidak ditemukan.');
+      return json({ username: u.username, dname: u.dname, bio: u.bio, ver: !!u.verified, dev: u.role === 'owner', av: avOf(u.avatar_v), since: u.created_at });
+    }
+    if (path === 'profile/update' && method === 'POST') {
+      const b = await readJson(request);
+      let dname = me.dname || null, bio = me.bio || null, uname = null;
+      if (b.dname !== undefined) {
+        const d = clean(b.dname).replace(/\s+/g, ' ').trim().slice(0, 30);
+        if (d && me.role !== 'owner' && (gcBad(d) || GC_LINK.test(d) || GC_MAIL.test(d))) return fail(400, 'rule', 'Nama tampilan tidak diperbolehkan.');
+        dname = d || null;
+      }
+      if (b.bio !== undefined) {
+        const bi = clean(b.bio).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
+        if (bi && me.role !== 'owner' && (gcBad(bi) || GC_LINK.test(bi) || GC_MAIL.test(bi) || GC_PHONE.test(bi))) return fail(400, 'rule', 'Bio tidak boleh berisi kata kasar, link, email, atau nomor telepon.');
+        bio = bi || null;
+      }
+      if (b.username !== undefined && me.username && clean(b.username).trim().toLowerCase() !== me.username.toLowerCase()) {
+        if (me.username_changed_at && Date.now() - new Date(me.username_changed_at).getTime() < 30 * 864e5) return fail(429, 'rename', 'Username hanya bisa diganti setiap 30 hari.');
+        const un = cleanUsername(b.username);
+        if (!un.ok) return fail(400, 'username', un.msg);
+        uname = un.v;
+      }
+      try {
+        await sql`UPDATE users SET dname = ${dname}, bio = ${bio}, username = ${uname !== null ? uname : me.username}, username_changed_at = ${uname !== null ? new Date().toISOString() : (me.username_changed_at ? new Date(me.username_changed_at).toISOString() : null)}::timestamptz WHERE id = ${me.id}`;
+      } catch (e) {
+        if (e && e.code === '23505') return fail(409, 'username_taken', 'Username sudah dipakai. Pilih yang lain.');
+        throw e;
+      }
+      return json({ ok: true });
+    }
+    if (path === 'profile/avatar' && method === 'POST') {
+      const b = await readJson(request);
+      const data = clean(b.data).replace(/^data:[^,]*,/, '');
+      if (!data || data.length > 140000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data) || !(data.startsWith('/9j/') || data.startsWith('iVBOR') || data.startsWith('UklGR'))) return fail(400, 'avatar', 'Foto tidak valid atau terlalu besar.');
+      const lim = (await sql`SELECT COUNT(*)::int AS n FROM activity WHERE user_id = ${me.id} AND action = 'avatar' AND created_at > now() - interval '1 hour'`)[0].n;
+      if (lim >= 10) return fail(429, 'rate', 'Terlalu sering mengganti foto. Coba lagi nanti.');
+      const r = await sql`UPDATE users SET avatar_b64 = ${data}, avatar_v = ABS(avatar_v) + 1 WHERE id = ${me.id} RETURNING avatar_v`;
+      await log(sql, me.id, 'avatar', null, ip);
+      return json({ ok: true, av: r[0].avatar_v });
+    }
+    if (path === 'profile/avatar-remove' && method === 'POST') {
+      const r = await sql`UPDATE users SET avatar_b64 = NULL, avatar_v = -(ABS(avatar_v) + 1) WHERE id = ${me.id} RETURNING avatar_v`;
+      return json({ ok: true, av: r[0].avatar_v });
+    }
     if (path === 'music/search' && method === 'GET') {
       const q = clean(url.searchParams.get('q')).trim().slice(0, 80);
       if (q.length < 2) return json({ items: [] });
@@ -1018,13 +1082,14 @@ async function handle(ctx) {
           (SELECT COUNT(*)::int FROM global_messages m WHERE m.room_id = r.id AND m.id > rm.last_read AND m.user_id <> ${me.id}) AS unread,
           (SELECT m.kind || '|' || m.content FROM global_messages m WHERE m.room_id = r.id ORDER BY m.id DESC LIMIT 1) AS last,
           (SELECT COUNT(*)::int FROM room_members x WHERE x.room_id = r.id) AS n,
-          (SELECT u.username FROM room_members x JOIN users u ON u.id = x.user_id WHERE x.room_id = r.id AND x.user_id <> ${me.id} LIMIT 1) AS peer
+          (SELECT u.username FROM room_members x JOIN users u ON u.id = x.user_id WHERE x.room_id = r.id AND x.user_id <> ${me.id} LIMIT 1) AS peer,
+          (SELECT u.avatar_v FROM room_members x JOIN users u ON u.id = x.user_id WHERE x.room_id = r.id AND x.user_id <> ${me.id} LIMIT 1) AS peer_av
           FROM room_members rm JOIN rooms r ON r.id = rm.room_id
           WHERE rm.user_id = ${me.id} AND (r.kind <> 'dm' OR r.created_by = ${me.id} OR EXISTS (SELECT 1 FROM global_messages m WHERE m.room_id = r.id))
           ORDER BY r.last_msg_at DESC LIMIT 100`;
         return json({ items: rows.map((x) => {
           const lp = x.last ? String(x.last).split('|') : null, lk = lp ? lp[0] : null, lc = lp ? lp.slice(1).join('|') : '';
-          return { id: Number(x.id), kind: x.kind, name: x.kind === 'dm' ? (x.peer || '(akun dihapus)') : x.name, n: x.n, unread: x.unread, role: x.role, t: x.last_msg_at, last: lk === 'sticker' ? '[Stiker]' : lk === 'image' ? '[Gambar]' : lk === 'voice' ? '[Pesan suara]' : lc.slice(0, 60) };
+          return { id: Number(x.id), kind: x.kind, name: x.kind === 'dm' ? (x.peer || '(akun dihapus)') : x.name, n: x.n, unread: x.unread, role: x.role, av: x.kind === 'dm' ? avOf(x.peer_av) : null, t: x.last_msg_at, last: lk === 'sticker' ? '[Stiker]' : lk === 'image' ? '[Gambar]' : lk === 'voice' ? '[Pesan suara]' : lc.slice(0, 60) };
         }) });
       }
       if (rt === 'GET room/messages') {
@@ -1033,8 +1098,8 @@ async function handle(ctx) {
         const after = toInt(url.searchParams.get('after'), 0) || 0, low = toInt(url.searchParams.get('low'), 0) || 0;
         const [rows, alive, edits, mem] = await Promise.all([
           after
-            ? sql`SELECT m.id, m.user_id, m.kind, m.content, m.media_id, m.reply_to, m.reply_name, m.reply_text, m.edited_at, m.created_at, u.email, u.username, u.role, u.gmuted, u.verified, gm.path AS media_path FROM global_messages m JOIN users u ON u.id = m.user_id LEFT JOIN global_media gm ON gm.id = m.media_id WHERE m.room_id = ${rid} AND m.id > ${after} ORDER BY m.id LIMIT 100`
-            : sql`SELECT * FROM (SELECT m.id, m.user_id, m.kind, m.content, m.media_id, m.reply_to, m.reply_name, m.reply_text, m.edited_at, m.created_at, u.email, u.username, u.role, u.gmuted, u.verified, gm.path AS media_path FROM global_messages m JOIN users u ON u.id = m.user_id LEFT JOIN global_media gm ON gm.id = m.media_id WHERE m.room_id = ${rid} ORDER BY m.id DESC LIMIT 50) x ORDER BY id`,
+            ? sql`SELECT m.id, m.user_id, m.kind, m.content, m.media_id, m.reply_to, m.reply_name, m.reply_text, m.edited_at, m.created_at, u.email, u.username, u.role, u.gmuted, u.verified, u.avatar_v, gm.path AS media_path FROM global_messages m JOIN users u ON u.id = m.user_id LEFT JOIN global_media gm ON gm.id = m.media_id WHERE m.room_id = ${rid} AND m.id > ${after} ORDER BY m.id LIMIT 100`
+            : sql`SELECT * FROM (SELECT m.id, m.user_id, m.kind, m.content, m.media_id, m.reply_to, m.reply_name, m.reply_text, m.edited_at, m.created_at, u.email, u.username, u.role, u.gmuted, u.verified, u.avatar_v, gm.path AS media_path FROM global_messages m JOIN users u ON u.id = m.user_id LEFT JOIN global_media gm ON gm.id = m.media_id WHERE m.room_id = ${rid} ORDER BY m.id DESC LIMIT 50) x ORDER BY id`,
           after && low ? sql`SELECT id FROM global_messages WHERE room_id = ${rid} AND id >= ${low} AND id <= ${after} ORDER BY id LIMIT 300` : Promise.resolve(null),
           after && low ? sql`SELECT id, content FROM global_messages WHERE room_id = ${rid} AND id >= ${low} AND id <= ${after} AND edited_at > now() - interval '40 seconds' LIMIT 50` : Promise.resolve(null),
           after ? Promise.resolve(null) : sql`SELECT u.username FROM room_members x JOIN users u ON u.id = x.user_id WHERE x.room_id = ${rid} AND u.username IS NOT NULL LIMIT 100`,
@@ -1189,12 +1254,12 @@ async function handle(ctx) {
       const rt = method + ' ' + path, isDev = me.role === 'owner';
       if (!me.username) return fail(400, 'username', 'Atur username dulu.');
       if (rt === 'GET status/list') {
-        const rows = await sql`SELECT s.id, s.user_id, s.kind, s.content, s.bg, s.media_id, s.created_at, u.username, u.verified, u.role, gm.path AS media_path,
+        const rows = await sql`SELECT s.id, s.user_id, s.kind, s.content, s.bg, s.media_id, s.created_at, u.username, u.verified, u.avatar_v, u.role, gm.path AS media_path,
           (SELECT COUNT(*)::int FROM status_views v WHERE v.status_id = s.id) AS views,
           EXISTS (SELECT 1 FROM status_views v WHERE v.status_id = s.id AND v.user_id = ${me.id}) AS seen
           FROM statuses s JOIN users u ON u.id = s.user_id LEFT JOIN global_media gm ON gm.id = s.media_id
           WHERE s.expires_at > now() ORDER BY s.id DESC LIMIT 300`;
-        return json({ items: rows.map((s) => ({ id: Number(s.id), uid: Number(s.user_id), name: s.username, ver: !!s.verified, dev: s.role === 'owner', mine: Number(s.user_id) === me.id, kind: s.kind, text: s.content, bg: s.bg, media: s.media_id ? (s.media_path && sbOn(env) ? sbPublic(env, s.media_path) : '/api/global/media/' + s.media_id) : null, t: s.created_at, views: Number(s.user_id) === me.id ? s.views : null, seen: !!s.seen })) });
+        return json({ items: rows.map((s) => ({ id: Number(s.id), uid: Number(s.user_id), name: s.username, av: avOf(s.avatar_v), ver: !!s.verified, dev: s.role === 'owner', mine: Number(s.user_id) === me.id, kind: s.kind, text: s.content, bg: s.bg, media: s.media_id ? (s.media_path && sbOn(env) ? sbPublic(env, s.media_path) : '/api/global/media/' + s.media_id) : null, t: s.created_at, views: Number(s.user_id) === me.id ? s.views : null, seen: !!s.seen })) });
       }
       if (rt === 'POST status/create') {
         if (me.gmuted && me.id !== OWNER_ID) return fail(403, 'gmuted', 'Kamu sedang di-mute oleh developer.');
